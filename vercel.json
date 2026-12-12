@@ -1,16 +1,25 @@
 {
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
-  "headers": [
+  "redirects": [
     {
-      "source": "/assets/verify/(.*)",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/html; charset=utf-8"
-        }
-      ]
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
     },
+    {
+      "source": "/work/:slug.html",
+      "destination": "/work/:slug",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/work/:slug",
+      "destination": "/work/:slug.html"
+    }
+  ],
+  "headers": [
     {
       "source": "/assets/(vendor|img)/(.*)",
       "headers": [
@@ -41,12 +50,6 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/google9d010d0736c0a29e.html",
-      "destination": "/assets/verify/google9d010d0736c0a29e.txt"
     }
   ]
 }
