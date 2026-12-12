@@ -31,7 +31,7 @@ Empty means the Demo chapter shows the gallery only.
 
 ## Deploy
 
-Vercel, static. `vercel.json` sets clean URLs and cache headers. Vercel Web Analytics (cookie-free) loads only on `*.vercel.app`. Enable it in the Vercel project settings. When a custom domain is added, update the hostname check at the end of `assets/js/site.js` and make the `og:image` URLs absolute.
+Vercel, static. `vercel.json` sets clean URLs and cache headers. Vercel Web Analytics (cookie-free) loads only on `*.vercel.app`. Enable it in the Vercel project settings. The live address is https://omar-farouk.vercel.app. It is written into each page head (`og:url`, `og:image`, `twitter:image`, `canonical`), `sitemap.xml` and `robots.txt`; if the address changes, replace it in all of those. For a custom domain, also update the hostname check at the end of `assets/js/site.js`.
 
 ## Preloader
 
