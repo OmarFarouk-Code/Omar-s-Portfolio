@@ -43,10 +43,19 @@
       gsap.set(inners, { clearProps: 'all' });
       ws.forEach(function (wd) { wd.style.transitionDelay = ''; });
     } });
-    tl.fromTo(inners, { yPercent: 105 }, { yPercent: 0, duration: 1.25, ease: 'expo.out', stagger: 0.045 }, 0)
+    // Each letter drifts up out of a soft blur, so the name settles in instead of popping
+    tl.fromTo(inners,
+      { y: 0, yPercent: 55, opacity: 0, filter: 'blur(10px)', scaleY: 1.18, transformOrigin: '50% 100%' },
+      { y: 0, yPercent: 0, opacity: 1, filter: 'blur(0px)', scaleY: 1, duration: 1.9, ease: 'power3.out', stagger: { each: 0.075, ease: 'sine.inOut' } }, 0)
       .fromTo('.scroll-cue', { opacity: 0 }, { opacity: 1, duration: 1 }, 0.9);
   }
-  (OF.introDone || Promise.resolve()).then(revealHero);
+  // Start once the browser has a quiet moment (at most 350 ms later), so the
+  // entrance isn't competing with page load and doesn't skip frames
+  var revealWhenIdle = function () {
+    if ('requestIdleCallback' in w) w.requestIdleCallback(function () { requestAnimationFrame(revealHero); }, { timeout: 350 });
+    else setTimeout(revealHero, 60);
+  };
+  (OF.introDone || Promise.resolve()).then(revealWhenIdle);
 
   // Signature: letters scatter away from the cursor (or a touch) and spring back
   var heroSec = d.querySelector('.hero');
