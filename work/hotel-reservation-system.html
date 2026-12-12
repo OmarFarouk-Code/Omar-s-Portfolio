@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hotel Reservation System, Omar Farouk</title>
+  <meta name="description" content="A hotel reservation system in Java and JavaFX, built by a team of five that I led.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hotel Reservation System, Omar Farouk">
+  <meta property="og:description" content="A hotel reservation system in Java and JavaFX, built by a team of five that I led.">
+  <meta property="og:image" content="/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hotel Reservation System, Omar Farouk">
+  <meta name="twitter:description" content="A hotel reservation system in Java and JavaFX, built by a team of five that I led.">
+  <meta name="twitter:image" content="/assets/img/og.png">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="expect" href="#case-hero" blocking="render">
+  <script>
+    (function(d,w){var h=d.documentElement;h.classList.add('js');var rm=w.matchMedia('(prefers-reduced-motion: reduce)').matches,vt='onpagereveal' in w,internal=false,type='navigate';try{var n=performance.getEntriesByType('navigation')[0];if(n)type=n.type;var t=+sessionStorage.getItem('of-nav');internal=!!t&&(Date.now()-t<6000);sessionStorage.removeItem('of-nav')}catch(e){}if(!vt)h.classList.add('no-vt');var M='always',K='of-intro',seen=false;try{seen=M==='session'?!!sessionStorage.getItem(K):M==='once'?!!localStorage.getItem(K):false}catch(e){}var intro=!rm&&!seen&&(type==='reload'||(type==='navigate'&&!internal));if(intro){h.classList.add('intro');try{sessionStorage.setItem(K,1);localStorage.setItem(K,1)}catch(e){}}else if(internal&&!rm)h.classList.add('arrived');w.addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;var n=function(){};v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone&&v.updateCallbackDone.catch(n);if(intro){intro=false;v.skipTransition();return}var f=null;try{f=sessionStorage.getItem('of-vt');sessionStorage.removeItem('of-vt')}catch(x){}if(f&&f.indexOf('|')<0)f=null;var P=f?f.split('|'):[],t=P[0]||'',s=P[1]||'',sh=f?P[2]==='1':true,p=location.pathname,c=function(q){return /^\/work\//.test(q)},hm=function(q){return q==='/'||q==='/index.html'};if(!f&&w.navigation&&navigation.activation&&navigation.activation.from){try{var a=navigation.activation,q=new URL(a.from.url).pathname;s=q.replace(/^\/work\//,'').replace(/\.html$/,'');t=c(p)&&hm(q)?'zoom-in':c(q)&&hm(p)?'zoom-out':c(p)&&c(q)&&p!==q?(a.navigationType==='traverse'&&a.entry.index<a.from.index?'push-back':'push'):''}catch(x){}}if(!t)return;try{v.types.add(t)}catch(x){}var L=[],nm=function(el,k){if(el){el.style.viewTransitionName=k;L.push(el)}},vis=function(el){if(!el)return false;var r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight};if(sh&&t==='zoom-in'){nm(d.querySelector('[data-vt-target]'),'cover');nm(d.querySelector('.case-title'),'title')}else if(sh&&t==='zoom-out'&&s){var r=d.querySelector('.work-row[href="/work/'+s+'"]');if(vis(r)){nm(r,'cover');nm(r.querySelector('.work-row__title'),'title')}}var cl=function(){L.forEach(function(el){el.style.viewTransitionName=''})};v.finished.then(cl,cl)})})(document,window);
+  </script>
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/case.css">
+</head>
+<body id="top" data-page="case" data-pill-label="Hotel Reservation System">
+  <a class="skip-link" href="#problem">Skip to the problem</a>
+  <div data-include="shared"></div>
+
+  <div class="intro" aria-hidden="true"></div>
+
+  <main id="main" class="case-main">
+    <!-- 01 Overview -->
+    <section class="chapter chapter--overview" id="overview" data-chapter="Overview" aria-labelledby="case-title">
+      <div class="case-hero" id="case-hero" data-vt-target>
+        <div class="case-hero__art" aria-hidden="true"><img src="/assets/img/covers/hotel.svg" alt="" width="480" height="300"></div>
+        <div class="case-hero__inner">
+          <p class="case-hero__kicker mono"><span class="accent">Case study 03</span><span>Team lead</span></p>
+          <h1 class="case-title case-title--long" id="case-title">Hotel Reservation System</h1>
+          <p class="case-lede">A hotel reservation system in Java and JavaFX, built by a team of five that I led.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <dl class="facts reveal">
+          <div class="fact"><dt class="mono">Role</dt><dd>Team lead, a team of five.</dd></div>
+          <div class="fact"><dt class="mono">Stack</dt><dd>Java, JavaFX, OOP, serialization-based database</dd></div>
+          <div class="fact"><dt class="mono">Team size</dt><dd>5</dd></div>
+          <div class="fact"><dt class="mono">Links</dt><dd><span class="fact__links"><a class="link-underline" href="https://github.com/OmarFarouk-Code/Hotel_Reservation_System" target="_blank" rel="noopener" data-cursor="Open">Repository &nearr;</a></span></dd></div>
+        </dl>
+        <div class="stats reveal"><div class="stat"><p class="stat__num">30+</p><p class="stat__label">Java classes</p></div><div class="stat"><p class="stat__num">8</p><p class="stat__label">JavaFX screens</p></div><div class="stat"><p class="stat__num">3</p><p class="stat__label">roles: Admin, Receptionist, Guest</p></div><div class="stat"><p class="stat__num">5</p><p class="stat__label">people on the team</p></div></div>
+        
+      </div>
+    </section>
+
+    <!-- 02 Problem -->
+    <section class="chapter" id="problem" data-chapter="Problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="section-label chapter__label"><span class="num mono">02</span><h2 id="problem-title">Problem</h2></div>
+        <p class="problem reveal">Traditional manual booking leads to <mark>scheduling overlaps</mark> and <mark>financial leakage</mark>, such as cancellation fees nobody collects. The system fixes this with a real-time availability engine that <mark>prevents double-bookings</mark>, and with <mark>automated pricing and cancellation rules</mark> that cut human error at the front desk. Guests get transparent pricing, and managers get <mark>instant revenue reports</mark> for any date range.</p>
+      </div>
+    </section>
+
+    <!-- 03 Build -->
+    <section class="chapter" id="build" data-chapter="Build" aria-labelledby="build-title">
+      <div class="wrap">
+        <div class="section-label chapter__label"><span class="num mono">03</span><h2 id="build-title">Build</h2></div>
+        
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">01</p>
+            <h3>Leading the team</h3>
+            <p>I divided the tasks and managed the project.</p>
+            <p>I was responsible for the UI design, the admin, the receptionist, the class diagram, and the overall architecture.</p>
+            
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <figure class="fig fig--paper">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/hotel-reservation-system/class-diagram-2000.webp" data-w="2000" data-h="1292" data-caption="Class diagram." data-paper data-cursor="Expand" aria-label="Expand: Class diagram.">
+                <img src="/assets/img/projects/hotel-reservation-system/class-diagram-900.webp" srcset="/assets/img/projects/hotel-reservation-system/class-diagram-900.webp 900w, /assets/img/projects/hotel-reservation-system/class-diagram-2000.webp 2000w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="582" alt="Class diagram." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Class diagram.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">02</p>
+            <h3>Availability and pricing rules</h3>
+            <p>The availability engine cross-checks requested dates against every existing booking.</p>
+            <ul><li>A 30% penalty for cancelling within 3 days of check-in.</li><li>Room capacity validation.</li><li>Promo codes and seasonal pricing.</li><li>Invoices that add room cost, dining packages and amenity surcharges.</li></ul>
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <figure class="fig fig--paper">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/hotel-reservation-system/sequence-guest-booking-2000.webp" data-w="1471" data-h="1030" data-caption="Guest sequence diagram." data-paper data-cursor="Expand" aria-label="Expand: Guest sequence diagram.">
+                <img src="/assets/img/projects/hotel-reservation-system/sequence-guest-booking-900.webp" srcset="/assets/img/projects/hotel-reservation-system/sequence-guest-booking-900.webp 900w, /assets/img/projects/hotel-reservation-system/sequence-guest-booking-2000.webp 1471w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="630" alt="Guest sequence diagram." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Guest sequence diagram.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">03</p>
+            <h3>Built to extend</h3>
+            <p>A standalone desktop app, with no cloud server. Payment is simulated, with no real banking.</p>
+            <ul><li>Admin manages rooms, room types and amenities through a shared "Manageable" interface.</li><li>Payments use a "Payable" interface, so new methods can be added later.</li><li>The whole system state is saved with Java serialization to a local file.</li><li>Dates use the java.time API. Exceptions are handled throughout.</li></ul>
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <div class="fig-pair"><figure class="fig fig--paper">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/hotel-reservation-system/dfd-0-2000.webp" data-w="678" data-h="618" data-caption="Data flow diagram, level 0." data-paper data-cursor="Expand" aria-label="Expand: Data flow diagram, level 0.">
+                <img src="/assets/img/projects/hotel-reservation-system/dfd-0-900.webp" srcset="/assets/img/projects/hotel-reservation-system/dfd-0-900.webp 678w" sizes="(max-width: 900px) 92vw, 56vw" width="678" height="618" alt="Data flow diagram, level 0." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Data flow diagram, level 0.</figcaption>
+            </figure>
+<figure class="fig fig--paper">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/hotel-reservation-system/dfd-1-2000.webp" data-w="1224" data-h="728" data-caption="Data flow diagram, level 1." data-paper data-cursor="Expand" aria-label="Expand: Data flow diagram, level 1.">
+                <img src="/assets/img/projects/hotel-reservation-system/dfd-1-900.webp" srcset="/assets/img/projects/hotel-reservation-system/dfd-1-900.webp 900w, /assets/img/projects/hotel-reservation-system/dfd-1-2000.webp 1224w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="535" alt="Data flow diagram, level 1." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Data flow diagram, level 1.</figcaption>
+            </figure></div>
+          </div>
+        </article>
+
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">04</p>
+            <h3>The documentation set</h3>
+            <p>Functional and non-functional requirements with user stories (Given/When/Then), five use-case diagrams, five guest sequence diagrams and one admin sequence diagram, two DFD levels, a class diagram, and six GUI prototype screens with a design file.</p>
+            
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <figure class="fig fig--paper">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/hotel-reservation-system/use-case-guest-2000.webp" data-w="1281" data-h="713" data-caption="Guest use-case diagram." data-paper data-cursor="Expand" aria-label="Expand: Guest use-case diagram.">
+                <img src="/assets/img/projects/hotel-reservation-system/use-case-guest-900.webp" srcset="/assets/img/projects/hotel-reservation-system/use-case-guest-900.webp 900w, /assets/img/projects/hotel-reservation-system/use-case-guest-2000.webp 1281w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="501" alt="Guest use-case diagram." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Guest use-case diagram.</figcaption>
+            </figure>
+            <figure class="fig fig--paper">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/hotel-reservation-system/use-case-admin-2000.webp" data-w="1188" data-h="732" data-caption="Admin use-case diagram." data-paper data-cursor="Expand" aria-label="Expand: Admin use-case diagram.">
+                <img src="/assets/img/projects/hotel-reservation-system/use-case-admin-900.webp" srcset="/assets/img/projects/hotel-reservation-system/use-case-admin-900.webp 900w, /assets/img/projects/hotel-reservation-system/use-case-admin-2000.webp 1188w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="555" alt="Admin use-case diagram." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Admin use-case diagram.</figcaption>
+            </figure>
+            <figure class="fig fig--paper">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/hotel-reservation-system/use-case-receptionist-2000.webp" data-w="1512" data-h="723" data-caption="Receptionist use-case diagram." data-paper data-cursor="Expand" aria-label="Expand: Receptionist use-case diagram.">
+                <img src="/assets/img/projects/hotel-reservation-system/use-case-receptionist-900.webp" srcset="/assets/img/projects/hotel-reservation-system/use-case-receptionist-900.webp 900w, /assets/img/projects/hotel-reservation-system/use-case-receptionist-2000.webp 1512w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="430" alt="Receptionist use-case diagram." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Receptionist use-case diagram.</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 Demo -->
+    <section class="chapter" id="demo" data-chapter="Demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-label chapter__label"><span class="num mono">04</span><h2 id="demo-title">Demo</h2></div>
+        <div class="video reveal" data-video-slot data-video="https://www.youtube.com/watch?v=-Paa0m97CQ0" data-video-title="Hotel Reservation System demo"><a class="video__btn" href="https://www.youtube.com/watch?v=-Paa0m97CQ0" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/-Paa0m97CQ0/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span><span class="video__label mono">Watch the demo on YouTube</span></a></div>
+        <div class="demo-head reveal">
+          <h3>Interface design</h3>
+          <p>GUI prototype screens with sample data for a fictional hotel, then two of the diagrams.</p>
+        </div>
+        
+        <div class="gallery-wrap">
+          <div class="gallery" data-gallery tabindex="0" role="region" aria-roledescription="carousel" aria-label="Interface design. Drag, scroll, or use the arrow keys." data-cursor="Drag">
+            <div class="gallery__track">
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/hotel-reservation-system/ui-01-login-1600.webp" data-w="1600" data-h="1000" data-caption="Login" data-num="01">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/hotel-reservation-system/ui-01-login-800.webp" srcset="/assets/img/projects/hotel-reservation-system/ui-01-login-800.webp 800w, /assets/img/projects/hotel-reservation-system/ui-01-login-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Login" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">01</span> <span class="slide__name">Login</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/hotel-reservation-system/ui-02-guest-dashboard-1600.webp" data-w="1600" data-h="1000" data-caption="Guest dashboard" data-num="02">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/hotel-reservation-system/ui-02-guest-dashboard-800.webp" srcset="/assets/img/projects/hotel-reservation-system/ui-02-guest-dashboard-800.webp 800w, /assets/img/projects/hotel-reservation-system/ui-02-guest-dashboard-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Guest dashboard" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">02</span> <span class="slide__name">Guest dashboard</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/hotel-reservation-system/ui-03-book-a-room-1600.webp" data-w="1600" data-h="1000" data-caption="Book a room" data-num="03">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/hotel-reservation-system/ui-03-book-a-room-800.webp" srcset="/assets/img/projects/hotel-reservation-system/ui-03-book-a-room-800.webp 800w, /assets/img/projects/hotel-reservation-system/ui-03-book-a-room-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Book a room" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">03</span> <span class="slide__name">Book a room</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/hotel-reservation-system/ui-04-receptionist-dashboard-1600.webp" data-w="1600" data-h="1000" data-caption="Receptionist dashboard" data-num="04">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/hotel-reservation-system/ui-04-receptionist-dashboard-800.webp" srcset="/assets/img/projects/hotel-reservation-system/ui-04-receptionist-dashboard-800.webp 800w, /assets/img/projects/hotel-reservation-system/ui-04-receptionist-dashboard-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Receptionist dashboard" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">04</span> <span class="slide__name">Receptionist dashboard</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/hotel-reservation-system/ui-05-admin-dashboard-1600.webp" data-w="1600" data-h="1000" data-caption="Admin dashboard" data-num="05">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/hotel-reservation-system/ui-05-admin-dashboard-800.webp" srcset="/assets/img/projects/hotel-reservation-system/ui-05-admin-dashboard-800.webp 800w, /assets/img/projects/hotel-reservation-system/ui-05-admin-dashboard-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Admin dashboard" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">05</span> <span class="slide__name">Admin dashboard</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/hotel-reservation-system/ui-06-register-1600.webp" data-w="1600" data-h="1000" data-caption="Register" data-num="06">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/hotel-reservation-system/ui-06-register-800.webp" srcset="/assets/img/projects/hotel-reservation-system/ui-06-register-800.webp 800w, /assets/img/projects/hotel-reservation-system/ui-06-register-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Register" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">06</span> <span class="slide__name">Register</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide slide--paper">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/hotel-reservation-system/sequence-admin-2000.webp" data-w="903" data-h="1001" data-caption="Admin sequence diagram" data-num="07" data-paper>
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/hotel-reservation-system/sequence-admin-900.webp" srcset="/assets/img/projects/hotel-reservation-system/sequence-admin-900.webp 900w, /assets/img/projects/hotel-reservation-system/sequence-admin-2000.webp 903w" sizes="(max-width: 640px) 100vw, 50vw" width="900" height="998" alt="Admin sequence diagram" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">07</span> <span class="slide__name">Admin sequence diagram</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide slide--paper">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/hotel-reservation-system/dfd-1-2000.webp" data-w="1224" data-h="728" data-caption="Data flow diagram, level 1" data-num="08" data-paper>
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/hotel-reservation-system/dfd-1-900.webp" srcset="/assets/img/projects/hotel-reservation-system/dfd-1-900.webp 900w, /assets/img/projects/hotel-reservation-system/dfd-1-2000.webp 1224w" sizes="(max-width: 640px) 100vw, 50vw" width="900" height="535" alt="Data flow diagram, level 1" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">08</span> <span class="slide__name">Data flow diagram, level 1</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            </div>
+          </div>
+          <div class="gallery__meta wrap" style="padding-inline:0">
+            <span class="gallery__count mono">01 / 08</span>
+            <span class="gallery__bar" aria-hidden="true"><span></span></span>
+            <span class="gallery__hint mono">Drag or scroll</span>
+            <span class="gallery__nav">
+              <button type="button" data-gallery-prev aria-label="Previous image">&larr;</button>
+              <button type="button" data-gallery-next aria-label="Next image">&rarr;</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <a class="next" href="/work/loqma" data-next data-cursor="Next">
+        <span class="next__panel" aria-hidden="true"></span>
+        <span class="next__inner">
+          <span class="next__label mono"><span>Next project</span><span>Team leader</span></span>
+          <span class="next__title"><span>Loqma</span><span class="next__arrow" aria-hidden="true">&rarr;</span></span>
+        </span>
+      </a>
+    </div>
+  </main>
+
+  <div class="wrap case-footer"><div data-include="footer"></div></div>
+
+  <aside class="case-bar" aria-label="Project summary">
+    <span class="case-bar__role">Team lead</span>
+    <span class="case-bar__sep case-bar__sep--stack" aria-hidden="true"></span>
+    <span class="case-bar__stack">Java · JavaFX · OOP</span>
+    <span class="case-bar__links"><a href="https://github.com/OmarFarouk-Code/Hotel_Reservation_System" target="_blank" rel="noopener" data-cursor="Open">Repo &nearr;</a></span>
+    <span class="case-bar__count" data-chapter-count>01 / 04 Overview</span>
+  </aside>
+
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/case.js" defer></script>
+</body>
+</html>

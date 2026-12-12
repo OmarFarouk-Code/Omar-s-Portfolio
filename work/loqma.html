@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Loqma, Omar Farouk</title>
+  <meta name="description" content="A food ordering and delivery platform built by four teams, which I led.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Loqma, Omar Farouk">
+  <meta property="og:description" content="A food ordering and delivery platform built by four teams, which I led.">
+  <meta property="og:image" content="/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Loqma, Omar Farouk">
+  <meta name="twitter:description" content="A food ordering and delivery platform built by four teams, which I led.">
+  <meta name="twitter:image" content="/assets/img/og.png">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="expect" href="#case-hero" blocking="render">
+  <script>
+    (function(d,w){var h=d.documentElement;h.classList.add('js');var rm=w.matchMedia('(prefers-reduced-motion: reduce)').matches,vt='onpagereveal' in w,internal=false,type='navigate';try{var n=performance.getEntriesByType('navigation')[0];if(n)type=n.type;var t=+sessionStorage.getItem('of-nav');internal=!!t&&(Date.now()-t<6000);sessionStorage.removeItem('of-nav')}catch(e){}if(!vt)h.classList.add('no-vt');var M='always',K='of-intro',seen=false;try{seen=M==='session'?!!sessionStorage.getItem(K):M==='once'?!!localStorage.getItem(K):false}catch(e){}var intro=!rm&&!seen&&(type==='reload'||(type==='navigate'&&!internal));if(intro){h.classList.add('intro');try{sessionStorage.setItem(K,1);localStorage.setItem(K,1)}catch(e){}}else if(internal&&!rm)h.classList.add('arrived');w.addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;var n=function(){};v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone&&v.updateCallbackDone.catch(n);if(intro){intro=false;v.skipTransition();return}var f=null;try{f=sessionStorage.getItem('of-vt');sessionStorage.removeItem('of-vt')}catch(x){}if(f&&f.indexOf('|')<0)f=null;var P=f?f.split('|'):[],t=P[0]||'',s=P[1]||'',sh=f?P[2]==='1':true,p=location.pathname,c=function(q){return /^\/work\//.test(q)},hm=function(q){return q==='/'||q==='/index.html'};if(!f&&w.navigation&&navigation.activation&&navigation.activation.from){try{var a=navigation.activation,q=new URL(a.from.url).pathname;s=q.replace(/^\/work\//,'').replace(/\.html$/,'');t=c(p)&&hm(q)?'zoom-in':c(q)&&hm(p)?'zoom-out':c(p)&&c(q)&&p!==q?(a.navigationType==='traverse'&&a.entry.index<a.from.index?'push-back':'push'):''}catch(x){}}if(!t)return;try{v.types.add(t)}catch(x){}var L=[],nm=function(el,k){if(el){el.style.viewTransitionName=k;L.push(el)}},vis=function(el){if(!el)return false;var r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight};if(sh&&t==='zoom-in'){nm(d.querySelector('[data-vt-target]'),'cover');nm(d.querySelector('.case-title'),'title')}else if(sh&&t==='zoom-out'&&s){var r=d.querySelector('.work-row[href="/work/'+s+'"]');if(vis(r)){nm(r,'cover');nm(r.querySelector('.work-row__title'),'title')}}var cl=function(){L.forEach(function(el){el.style.viewTransitionName=''})};v.finished.then(cl,cl)})})(document,window);
+  </script>
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/case.css">
+</head>
+<body id="top" data-page="case" data-pill-label="Loqma">
+  <a class="skip-link" href="#problem">Skip to the problem</a>
+  <div data-include="shared"></div>
+
+  <div class="intro" aria-hidden="true"></div>
+
+  <main id="main" class="case-main">
+    <!-- 01 Overview -->
+    <section class="chapter chapter--overview" id="overview" data-chapter="Overview" aria-labelledby="case-title">
+      <div class="case-hero" id="case-hero" data-vt-target>
+        <div class="case-hero__art" aria-hidden="true"><img src="/assets/img/covers/loqma.svg" alt="" width="480" height="300"></div>
+        <div class="case-hero__inner">
+          <p class="case-hero__kicker mono"><span class="accent">Case study 01</span><span>Team leader</span></p>
+          <h1 class="case-title" id="case-title">Loqma</h1>
+          <p class="case-lede">A food ordering and delivery platform built by four teams, which I led.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <dl class="facts reveal">
+          <div class="fact"><dt class="mono">Role</dt><dd>Team leader. I led the whole project across all four teams: owner, admin, driver and auth, customer.</dd></div>
+          <div class="fact"><dt class="mono">Stack</dt><dd>HTML, CSS, Bootstrap, vanilla JavaScript, Java Spring Boot, MySQL</dd></div>
+          <div class="fact"><dt class="mono">Team size</dt><dd>12 members in 4 feature teams</dd></div>
+          <div class="fact"><dt class="mono">Links</dt><dd><span class="fact__links"><a class="link-underline" href="https://loqma-food-ordering-platform.vercel.app/pages/customer/home.html" target="_blank" rel="noopener" data-cursor="Open">Live site &nearr;</a><a class="link-underline" href="https://github.com/OmarFarouk-Code/Loqma_Food-Ordering-Platform" target="_blank" rel="noopener" data-cursor="Open">Repository &nearr;</a></span></dd></div>
+        </dl>
+        <div class="stats reveal"><div class="stat"><p class="stat__num">4</p><p class="stat__label">role apps on one backend</p></div><div class="stat"><p class="stat__num">5</p><p class="stat__label">actors modelled</p></div><div class="stat"><p class="stat__num">8</p><p class="stat__label">order states</p></div><div class="stat"><p class="stat__num">12</p><p class="stat__label">members across 4 teams</p></div></div>
+        <p class="credit mono reveal" style="margin-top:40px">Course project for CSE242 / CSE232 Advanced Software Engineering, Ain Shams University, Fall 2026.</p>
+      </div>
+    </section>
+
+    <!-- 02 Problem -->
+    <section class="chapter" id="problem" data-chapter="Problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="section-label chapter__label"><span class="num mono">02</span><h2 id="problem-title">Problem</h2></div>
+        <p class="problem reveal">Ordering food usually means juggling separate apps and phone calls. Customers <mark>can't see what's open, what it costs, or where their order is</mark>. Restaurants <mark>lose orders to missed calls and manual notes</mark>. Drivers get <mark>no clear way to accept and track deliveries</mark>, and nobody has <mark>one place to approve partners and keep the marketplace safe</mark>. Loqma puts all four sides on one platform, with one shared flow from order to delivery.</p>
+      </div>
+    </section>
+
+    <!-- 03 Build -->
+    <section class="chapter" id="build" data-chapter="Build" aria-labelledby="build-title">
+      <div class="wrap">
+        <div class="section-label chapter__label"><span class="num mono">03</span><h2 id="build-title">Build</h2></div>
+        
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">01</p>
+            <h3>Leading four teams</h3>
+            <p>I was the team leader. I divided the weekly tasks and every individual task, reviewed a lot of the work, and gave feedback.</p>
+            <p>I ran weekly standup meetings to discuss the work, future features, and bugs to fix.</p>
+            <ul><li>Analysis and design: 5 to 18 Oct.</li><li>Build: 23 Nov to 12 Dec.</li><li>Wrap-up: 11 to 15 Dec.</li></ul>
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/loqma/use-case-customer-2000.webp" data-w="2000" data-h="1614" data-caption="Customer use-case diagram. Team documentation." data-cursor="Expand" aria-label="Expand: Customer use-case diagram. Team documentation.">
+                <img src="/assets/img/projects/loqma/use-case-customer-900.webp" srcset="/assets/img/projects/loqma/use-case-customer-900.webp 900w, /assets/img/projects/loqma/use-case-customer-2000.webp 2000w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="726" alt="Customer use-case diagram. Team documentation." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Customer use-case diagram. Team documentation.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">02</p>
+            <h3>One platform, three tiers</h3>
+            <p>One platform for every side of a food order. Five actors (guest, customer, restaurant owner, driver, admin), four role apps on one shared REST backend.</p>
+            <ul><li>HTML, CSS and JavaScript frontends with a shared look: white surfaces, Loqma red, black actions.</li><li>Java Spring Boot: controllers, services, JPA repositories, role-based security.</li><li>MySQL with Hibernate. Row locks stop double orders and double accepts.</li></ul>
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/loqma/component-diagram-2000.webp" data-w="2000" data-h="1032" data-caption="Component diagram. Team documentation." data-cursor="Expand" aria-label="Expand: Component diagram. Team documentation.">
+                <img src="/assets/img/projects/loqma/component-diagram-900.webp" srcset="/assets/img/projects/loqma/component-diagram-900.webp 900w, /assets/img/projects/loqma/component-diagram-2000.webp 2000w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="464" alt="Component diagram. Team documentation." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Component diagram. Team documentation.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">03</p>
+            <h3>The database schema</h3>
+            <p>I designed the database schema and set up the repo.</p>
+            <p>The schema covers restaurant opening hours with holiday overrides, menus with sizes and extras, saved addresses, favorites, a cart locked to one restaurant, coupons, loyalty points with a transaction ledger, notifications, and ratings for both the restaurant and the driver.</p>
+            <ul><li>MySQL 8, third normal form, designed from the Chen ERD and UML models. UUID primary keys.</li><li>Class-table inheritance: one base users table with 1:1 subtype tables for customers, drivers, restaurant owners and admins.</li><li>Four roles and an account-status lifecycle: pending approval, active, rejected, deactivated.</li><li>Order items are snapshots, so old orders survive menu edits.</li><li>Composite indexes for dispatch and menu queries.</li><li>Cards are stored as gateway tokens only, never raw numbers.</li></ul>
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <figure class="fig fig--paper">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/loqma/class-diagram-2000.webp" data-w="2000" data-h="1600" data-caption="Class diagram. Team documentation." data-paper data-cursor="Expand" aria-label="Expand: Class diagram. Team documentation.">
+                <img src="/assets/img/projects/loqma/class-diagram-900.webp" srcset="/assets/img/projects/loqma/class-diagram-900.webp 900w, /assets/img/projects/loqma/class-diagram-2000.webp 2000w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="720" alt="Class diagram. Team documentation." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Class diagram. Team documentation.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">04</p>
+            <h3>Customer side and checkout</h3>
+            <p>I built a lot of the customer-side frontend and backend: home, promotions, checkout, the navbar, and more.</p>
+            <p>Checkout pricing: item price (size or base, minus discount, plus extras), minus a fixed coupon, plus 14% tax, plus the restaurant delivery fee, plus an EGP 5 service fee.</p>
+            <ul><li>Coupon errors return clear codes.</li><li>The delivery range is checked.</li><li>A database row lock serializes checkout per customer.</li><li>Payment is cash on delivery or a mock card.</li></ul>
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/loqma/state-customer-2000.webp" data-w="2000" data-h="1573" data-caption="Customer state diagram. Team documentation." data-cursor="Expand" aria-label="Expand: Customer state diagram. Team documentation.">
+                <img src="/assets/img/projects/loqma/state-customer-900.webp" srcset="/assets/img/projects/loqma/state-customer-900.webp 900w, /assets/img/projects/loqma/state-customer-2000.webp 2000w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="708" alt="Customer state diagram. Team documentation." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Customer state diagram. Team documentation.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">05</p>
+            <h3>One order flow for every team</h3>
+            <p>The order lifecycle has 8 states: Placed, Accepted, Preparing, Ready, Picked up, Delivered, plus Rejected and Cancelled. One OrderStatusService enforces them, so no team can skip a step, with a notification at each change. A cancelled paid card order is marked refunded (mock refund).</p>
+            <ul><li>Customers are active immediately. Owners and drivers wait for admin approval (max 3 attempts).</li><li>Strong password rules. Login returns a token and role.</li><li>Only one driver can accept an order, even with simultaneous taps.</li><li>Drivers earn 60% of the delivery fee.</li></ul>
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <div class="fig-pair"><figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/loqma/state-owner-2000.webp" data-w="2000" data-h="2286" data-caption="Owner state diagram. Team documentation." data-cursor="Expand" aria-label="Expand: Owner state diagram. Team documentation.">
+                <img src="/assets/img/projects/loqma/state-owner-900.webp" srcset="/assets/img/projects/loqma/state-owner-900.webp 900w, /assets/img/projects/loqma/state-owner-2000.webp 2000w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="1029" alt="Owner state diagram. Team documentation." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Owner state diagram. Team documentation.</figcaption>
+            </figure>
+<figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/loqma/sequence-approvals-2000.webp" data-w="2000" data-h="1742" data-caption="Admin approvals sequence diagram. Team documentation." data-cursor="Expand" aria-label="Expand: Admin approvals sequence diagram. Team documentation.">
+                <img src="/assets/img/projects/loqma/sequence-approvals-900.webp" srcset="/assets/img/projects/loqma/sequence-approvals-900.webp 900w, /assets/img/projects/loqma/sequence-approvals-2000.webp 2000w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="784" alt="Admin approvals sequence diagram. Team documentation." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Admin approvals sequence diagram. Team documentation.</figcaption>
+            </figure></div>
+          </div>
+        </article>
+
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">06</p>
+            <h3>Documentation, as a team</h3>
+            <p>Together, the team produced the full SWE documentation: Figma design, use cases, class diagram, noun extraction, CRC cards, sequence, state, swimlane, cost estimate, and object client model.</p>
+            
+            <p class="credit mono">Credit: the whole team.</p>
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <div class="fig-pair"><figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/loqma/use-case-guest-2000.webp" data-w="1946" data-h="1698" data-caption="Guest use-case diagram. Team documentation." data-cursor="Expand" aria-label="Expand: Guest use-case diagram. Team documentation.">
+                <img src="/assets/img/projects/loqma/use-case-guest-900.webp" srcset="/assets/img/projects/loqma/use-case-guest-900.webp 900w, /assets/img/projects/loqma/use-case-guest-2000.webp 1946w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="785" alt="Guest use-case diagram. Team documentation." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Guest use-case diagram. Team documentation.</figcaption>
+            </figure>
+<figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/loqma/sequence-login-2000.webp" data-w="2000" data-h="1827" data-caption="Login sequence diagram. Team documentation." data-cursor="Expand" aria-label="Expand: Login sequence diagram. Team documentation.">
+                <img src="/assets/img/projects/loqma/sequence-login-900.webp" srcset="/assets/img/projects/loqma/sequence-login-900.webp 900w, /assets/img/projects/loqma/sequence-login-2000.webp 2000w" sizes="(max-width: 900px) 92vw, 56vw" width="900" height="822" alt="Login sequence diagram. Team documentation." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Login sequence diagram. Team documentation.</figcaption>
+            </figure></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 Demo -->
+    <section class="chapter" id="demo" data-chapter="Demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-label chapter__label"><span class="num mono">04</span><h2 id="demo-title">Demo</h2></div>
+        <div class="video reveal" data-video-slot data-video-config="loqmaVideo" data-video-title="Loqma demo" hidden></div>
+        <div class="demo-head reveal">
+          <h3>Interface design</h3>
+          <p>Frames from the team's Figma file, in Loqma red, white and black. Try the <a class="link-underline accent" href="https://loqma-food-ordering-platform.vercel.app/pages/customer/home.html" target="_blank" rel="noopener" data-cursor="Open">live site &nearr;</a></p>
+        </div>
+        
+        <div class="gallery-wrap">
+          <div class="gallery" data-gallery tabindex="0" role="region" aria-roledescription="carousel" aria-label="Interface design. Drag, scroll, or use the arrow keys." data-cursor="Drag">
+            <div class="gallery__track">
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/loqma/ui-01-home-1600.webp" data-w="1280" data-h="800" data-caption="Home" data-num="01">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/loqma/ui-01-home-800.webp" srcset="/assets/img/projects/loqma/ui-01-home-800.webp 800w, /assets/img/projects/loqma/ui-01-home-1600.webp 1280w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Home" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">01</span> <span class="slide__name">Home</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/loqma/ui-02-restaurant-1600.webp" data-w="1280" data-h="800" data-caption="Restaurant page" data-num="02">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/loqma/ui-02-restaurant-800.webp" srcset="/assets/img/projects/loqma/ui-02-restaurant-800.webp 800w, /assets/img/projects/loqma/ui-02-restaurant-1600.webp 1280w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Restaurant page" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">02</span> <span class="slide__name">Restaurant page</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/loqma/ui-03-cart-1600.webp" data-w="1280" data-h="800" data-caption="Cart" data-num="03">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/loqma/ui-03-cart-800.webp" srcset="/assets/img/projects/loqma/ui-03-cart-800.webp 800w, /assets/img/projects/loqma/ui-03-cart-1600.webp 1280w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Cart" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">03</span> <span class="slide__name">Cart</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/loqma/ui-04-checkout-1600.webp" data-w="1296" data-h="810" data-caption="Checkout" data-num="04">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/loqma/ui-04-checkout-800.webp" srcset="/assets/img/projects/loqma/ui-04-checkout-800.webp 800w, /assets/img/projects/loqma/ui-04-checkout-1600.webp 1296w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Checkout" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">04</span> <span class="slide__name">Checkout</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/loqma/ui-05-tracking-1600.webp" data-w="1296" data-h="810" data-caption="Order tracking" data-num="05">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/loqma/ui-05-tracking-800.webp" srcset="/assets/img/projects/loqma/ui-05-tracking-800.webp 800w, /assets/img/projects/loqma/ui-05-tracking-1600.webp 1296w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Order tracking" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">05</span> <span class="slide__name">Order tracking</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/loqma/ui-06-owner-orders-1600.webp" data-w="1296" data-h="810" data-caption="Owner orders" data-num="06">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/loqma/ui-06-owner-orders-800.webp" srcset="/assets/img/projects/loqma/ui-06-owner-orders-800.webp 800w, /assets/img/projects/loqma/ui-06-owner-orders-1600.webp 1296w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Owner orders" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">06</span> <span class="slide__name">Owner orders</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/loqma/ui-07-owner-menu-1600.webp" data-w="1296" data-h="810" data-caption="Menu and inventory" data-num="07">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/loqma/ui-07-owner-menu-800.webp" srcset="/assets/img/projects/loqma/ui-07-owner-menu-800.webp 800w, /assets/img/projects/loqma/ui-07-owner-menu-1600.webp 1296w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Menu and inventory" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">07</span> <span class="slide__name">Menu and inventory</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/loqma/ui-08-admin-dashboard-1600.webp" data-w="1290" data-h="806" data-caption="Admin dashboard" data-num="08">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/loqma/ui-08-admin-dashboard-800.webp" srcset="/assets/img/projects/loqma/ui-08-admin-dashboard-800.webp 800w, /assets/img/projects/loqma/ui-08-admin-dashboard-1600.webp 1290w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Admin dashboard" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">08</span> <span class="slide__name">Admin dashboard</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/loqma/ui-09-admin-approvals-1600.webp" data-w="1296" data-h="810" data-caption="Approvals" data-num="09">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/loqma/ui-09-admin-approvals-800.webp" srcset="/assets/img/projects/loqma/ui-09-admin-approvals-800.webp 800w, /assets/img/projects/loqma/ui-09-admin-approvals-1600.webp 1296w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Approvals" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">09</span> <span class="slide__name">Approvals</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/loqma/ui-10-admin-promotions-1600.webp" data-w="1296" data-h="810" data-caption="Coupons" data-num="10">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/loqma/ui-10-admin-promotions-800.webp" srcset="/assets/img/projects/loqma/ui-10-admin-promotions-800.webp 800w, /assets/img/projects/loqma/ui-10-admin-promotions-1600.webp 1296w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Coupons" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">10</span> <span class="slide__name">Coupons</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/loqma/ui-11-driver-orders-1600.webp" data-w="1296" data-h="810" data-caption="Driver available orders" data-num="11">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/loqma/ui-11-driver-orders-800.webp" srcset="/assets/img/projects/loqma/ui-11-driver-orders-800.webp 800w, /assets/img/projects/loqma/ui-11-driver-orders-1600.webp 1296w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Driver available orders" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">11</span> <span class="slide__name">Driver available orders</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            </div>
+          </div>
+          <div class="gallery__meta wrap" style="padding-inline:0">
+            <span class="gallery__count mono">01 / 11</span>
+            <span class="gallery__bar" aria-hidden="true"><span></span></span>
+            <span class="gallery__hint mono">Drag or scroll</span>
+            <span class="gallery__nav">
+              <button type="button" data-gallery-prev aria-label="Previous image">&larr;</button>
+              <button type="button" data-gallery-next aria-label="Next image">&rarr;</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <a class="next" href="/work/idb-task-manager" data-next data-cursor="Next">
+        <span class="next__panel" aria-hidden="true"></span>
+        <span class="next__inner">
+          <span class="next__label mono"><span>Next project</span><span>Solo</span></span>
+          <span class="next__title"><span>IDB Task Manager</span><span class="next__arrow" aria-hidden="true">&rarr;</span></span>
+        </span>
+      </a>
+    </div>
+  </main>
+
+  <div class="wrap case-footer"><div data-include="footer"></div></div>
+
+  <aside class="case-bar" aria-label="Project summary">
+    <span class="case-bar__role">Team leader</span>
+    <span class="case-bar__sep case-bar__sep--stack" aria-hidden="true"></span>
+    <span class="case-bar__stack">HTML · CSS · Bootstrap · JavaScript · Spring Boot · MySQL</span>
+    <span class="case-bar__links"><a href="https://loqma-food-ordering-platform.vercel.app/pages/customer/home.html" target="_blank" rel="noopener" data-cursor="Open">Live &nearr;</a><a href="https://github.com/OmarFarouk-Code/Loqma_Food-Ordering-Platform" target="_blank" rel="noopener" data-cursor="Open">Repo &nearr;</a></span>
+    <span class="case-bar__count" data-chapter-count>01 / 04 Overview</span>
+  </aside>
+
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/case.js" defer></script>
+</body>
+</html>

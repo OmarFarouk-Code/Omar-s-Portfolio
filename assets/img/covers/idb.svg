@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Stylized, generic wireframe: task management dashboard -->
+  <g stroke="#ecebe7" stroke-opacity=".22" stroke-width="1.2">
+    <rect x="24" y="22" width="432" height="278" rx="10"/>
+  </g>
+  <!-- sidebar -->
+  <g stroke="#ecebe7" stroke-opacity=".45" stroke-width="1.2">
+    <line x1="112" y1="22" x2="112" y2="300"/>
+    <rect x="38" y="38" width="58" height="12" rx="3"/>
+  </g>
+  <g stroke="#ecebe7" stroke-opacity=".4" stroke-width="2"><line x1="40" y1="96" x2="88" y2="96"/><line x1="40" y1="116" x2="82" y2="116"/><line x1="40" y1="136" x2="92" y2="136"/><line x1="40" y1="156" x2="76" y2="156"/></g>
+  <rect x="34" y="68" width="66" height="16" rx="4" stroke="#9cc9ff" stroke-opacity=".8" stroke-width="1.2"/>
+  <line x1="42" y1="76" x2="80" y2="76" stroke="#9cc9ff" stroke-width="2"/>
+  <!-- top bar -->
+  <g stroke="#ecebe7" stroke-opacity=".45" stroke-width="1.2">
+    <rect x="128" y="36" width="150" height="18" rx="9"/>
+    <circle cx="430" cy="45" r="9"/>
+  </g>
+  <!-- KPI tiles -->
+  <g stroke="#ecebe7" stroke-opacity=".45" stroke-width="1.2">
+    <rect x="128" y="68" width="96" height="48" rx="6"/><rect x="236" y="68" width="96" height="48" rx="6"/><rect x="344" y="68" width="96" height="48" rx="6"/>
+  </g>
+  <g stroke="#ecebe7" stroke-opacity=".75" stroke-width="2.4"><line x1="140" y1="98" x2="170" y2="98"/><line x1="248" y1="98" x2="272" y2="98"/><line x1="356" y1="98" x2="384" y2="98"/></g>
+  <g stroke="#ecebe7" stroke-opacity=".35" stroke-width="1.6"><line x1="140" y1="82" x2="190" y2="82"/><line x1="248" y1="82" x2="300" y2="82"/><line x1="356" y1="82" x2="396" y2="82"/></g>
+  <!-- task board -->
+  <g stroke="#ecebe7" stroke-opacity=".35" stroke-width="1.2">
+    <rect x="128" y="130" width="96" height="156" rx="6"/><rect x="236" y="130" width="96" height="156" rx="6"/>
+  </g>
+  <g stroke="#ecebe7" stroke-opacity=".55" stroke-width="1.2">
+    <rect x="136" y="150" width="80" height="34" rx="4"/><rect x="136" y="192" width="80" height="34" rx="4"/><rect x="136" y="234" width="80" height="34" rx="4"/>
+    <rect x="244" y="150" width="80" height="34" rx="4"/>
+  </g>
+  <rect x="244" y="192" width="80" height="34" rx="4" stroke="#9cc9ff" stroke-opacity=".8" stroke-width="1.2"/>
+  <g stroke="#ecebe7" stroke-opacity=".6" stroke-width="1.8"><line x1="144" y1="162" x2="190" y2="162"/><line x1="144" y1="204" x2="182" y2="204"/><line x1="144" y1="246" x2="196" y2="246"/><line x1="252" y1="162" x2="294" y2="162"/></g>
+  <line x1="252" y1="204" x2="300" y2="204" stroke="#9cc9ff" stroke-width="1.8"/>
+  <g stroke="#ecebe7" stroke-opacity=".3" stroke-width="1.2"><line x1="144" y1="174" x2="172" y2="174"/><line x1="144" y1="216" x2="168" y2="216"/><line x1="144" y1="258" x2="176" y2="258"/><line x1="252" y1="174" x2="280" y2="174"/></g>
+  <rect x="252" y="214" width="40" height="4" rx="2" fill="#9cc9ff" fill-opacity=".7"/>
+  <!-- score chart -->
+  <rect x="344" y="130" width="96" height="156" rx="6" stroke="#ecebe7" stroke-opacity=".35" stroke-width="1.2"/>
+  <g stroke="#ecebe7" stroke-opacity=".2" stroke-width="1"><line x1="356" y1="250" x2="428" y2="250"/><line x1="356" y1="220" x2="428" y2="220"/><line x1="356" y1="190" x2="428" y2="190"/></g>
+  <path d="M356 244l14-12 14 6 14-22 14 4 16-28" stroke="#9cc9ff" stroke-width="1.6"/>
+  <g fill="#9cc9ff"><circle cx="370" cy="232" r="2.4"/><circle cx="398" cy="216" r="2.4"/><circle cx="428" cy="192" r="2.4"/></g>
+  <line x1="356" y1="146" x2="398" y2="146" stroke="#ecebe7" stroke-opacity=".6" stroke-width="1.8"/>
+</svg>

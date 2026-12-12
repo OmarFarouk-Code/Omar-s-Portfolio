@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IDB Task Manager, Omar Farouk</title>
+  <meta name="description" content="A task management platform for employee appraisals, built solo during my IDB internship.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="IDB Task Manager, Omar Farouk">
+  <meta property="og:description" content="A task management platform for employee appraisals, built solo during my IDB internship.">
+  <meta property="og:image" content="/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IDB Task Manager, Omar Farouk">
+  <meta name="twitter:description" content="A task management platform for employee appraisals, built solo during my IDB internship.">
+  <meta name="twitter:image" content="/assets/img/og.png">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="expect" href="#case-hero" blocking="render">
+  <script>
+    (function(d,w){var h=d.documentElement;h.classList.add('js');var rm=w.matchMedia('(prefers-reduced-motion: reduce)').matches,vt='onpagereveal' in w,internal=false,type='navigate';try{var n=performance.getEntriesByType('navigation')[0];if(n)type=n.type;var t=+sessionStorage.getItem('of-nav');internal=!!t&&(Date.now()-t<6000);sessionStorage.removeItem('of-nav')}catch(e){}if(!vt)h.classList.add('no-vt');var M='always',K='of-intro',seen=false;try{seen=M==='session'?!!sessionStorage.getItem(K):M==='once'?!!localStorage.getItem(K):false}catch(e){}var intro=!rm&&!seen&&(type==='reload'||(type==='navigate'&&!internal));if(intro){h.classList.add('intro');try{sessionStorage.setItem(K,1);localStorage.setItem(K,1)}catch(e){}}else if(internal&&!rm)h.classList.add('arrived');w.addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;var n=function(){};v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone&&v.updateCallbackDone.catch(n);if(intro){intro=false;v.skipTransition();return}var f=null;try{f=sessionStorage.getItem('of-vt');sessionStorage.removeItem('of-vt')}catch(x){}if(f&&f.indexOf('|')<0)f=null;var P=f?f.split('|'):[],t=P[0]||'',s=P[1]||'',sh=f?P[2]==='1':true,p=location.pathname,c=function(q){return /^\/work\//.test(q)},hm=function(q){return q==='/'||q==='/index.html'};if(!f&&w.navigation&&navigation.activation&&navigation.activation.from){try{var a=navigation.activation,q=new URL(a.from.url).pathname;s=q.replace(/^\/work\//,'').replace(/\.html$/,'');t=c(p)&&hm(q)?'zoom-in':c(q)&&hm(p)?'zoom-out':c(p)&&c(q)&&p!==q?(a.navigationType==='traverse'&&a.entry.index<a.from.index?'push-back':'push'):''}catch(x){}}if(!t)return;try{v.types.add(t)}catch(x){}var L=[],nm=function(el,k){if(el){el.style.viewTransitionName=k;L.push(el)}},vis=function(el){if(!el)return false;var r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight};if(sh&&t==='zoom-in'){nm(d.querySelector('[data-vt-target]'),'cover');nm(d.querySelector('.case-title'),'title')}else if(sh&&t==='zoom-out'&&s){var r=d.querySelector('.work-row[href="/work/'+s+'"]');if(vis(r)){nm(r,'cover');nm(r.querySelector('.work-row__title'),'title')}}var cl=function(){L.forEach(function(el){el.style.viewTransitionName=''})};v.finished.then(cl,cl)})})(document,window);
+  </script>
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/case.css">
+</head>
+<body id="top" data-page="case" data-pill-label="IDB Task Manager">
+  <a class="skip-link" href="#problem">Skip to the problem</a>
+  <div data-include="shared"></div>
+
+  <div class="intro" aria-hidden="true"></div>
+
+  <main id="main" class="case-main">
+    <!-- 01 Overview -->
+    <section class="chapter chapter--overview" id="overview" data-chapter="Overview" aria-labelledby="case-title">
+      <div class="case-hero" id="case-hero" data-vt-target>
+        <div class="case-hero__art" aria-hidden="true"><img src="/assets/img/covers/idb.svg" alt="" width="480" height="300"></div>
+        <div class="case-hero__inner">
+          <p class="case-hero__kicker mono"><span class="accent">Case study 02</span><span>Solo</span></p>
+          <h1 class="case-title case-title--long" id="case-title">IDB Task Manager</h1>
+          <p class="case-lede">A task management platform for employee appraisals, built solo during my IDB internship.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <dl class="facts reveal">
+          <div class="fact"><dt class="mono">Role</dt><dd>Solo, end to end during the IDB internship: requirements, BRD and PID, development, deployment.</dd></div>
+          <div class="fact"><dt class="mono">Stack</dt><dd>ASP.NET MVC, Entity Framework, SQL Server</dd></div>
+          <div class="fact"><dt class="mono">Team size</dt><dd>Solo</dd></div>
+          <div class="fact"><dt class="mono">Links</dt><dd>None</dd></div>
+        </dl>
+        
+        
+      </div>
+    </section>
+
+    <!-- 02 Problem -->
+    <section class="chapter" id="problem" data-chapter="Problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="section-label chapter__label"><span class="num mono">02</span><h2 id="problem-title">Problem</h2></div>
+        <p class="problem reveal">Managers assigned tasks <mark>manually and inconsistently</mark>, and everything was tracked by <mark>emails that get lost</mark>. There was <mark>no centralized hub</mark> for senior managers to see how a department was performing. At year-end appraisals, managers rated employees <mark>from memory</mark>, with <mark>no clear, quantifiable metrics</mark> to back it up.</p>
+      </div>
+    </section>
+
+    <!-- 03 Build -->
+    <section class="chapter" id="build" data-chapter="Build" aria-labelledby="build-title">
+      <div class="wrap">
+        <div class="section-label chapter__label"><span class="num mono">03</span><h2 id="build-title">Build</h2></div>
+        
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">01</p>
+            <h3>From requirements to deployment</h3>
+            <p>I built the whole platform solo during my IDB internship. I wrote the BRD and PID, then built it in ASP.NET MVC with Entity Framework and SQL Server.</p>
+            <p>It was deployed and live-tested on IDB's test server by the end of the month.</p>
+            
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/idb-task-manager/ui-02-manager-dashboard-1600.webp" data-w="1600" data-h="1000" data-caption="Manager dashboard. Interface design." data-cursor="Expand" aria-label="Expand: Manager dashboard. Interface design.">
+                <img src="/assets/img/projects/idb-task-manager/ui-02-manager-dashboard-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-02-manager-dashboard-800.webp 800w, /assets/img/projects/idb-task-manager/ui-02-manager-dashboard-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 56vw" width="800" height="500" alt="Manager dashboard. Interface design." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Manager dashboard. Interface design.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">02</p>
+            <h3>An automated performance engine</h3>
+            <p>It scores efficiency within working hours only, for fair and consistent appraisals. Each task is scored from expected vs actual working hours.</p>
+            <ul><li>Working hours are 8:00 to 16:00, Sunday to Thursday, and paused time is subtracted.</li><li>Finishing early scores above 100%, late scores lower, floored at 0.</li></ul>
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/idb-task-manager/ui-09-performance-report-1600.webp" data-w="1600" data-h="1000" data-caption="Team performance report. Interface design." data-cursor="Expand" aria-label="Expand: Team performance report. Interface design.">
+                <img src="/assets/img/projects/idb-task-manager/ui-09-performance-report-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-09-performance-report-800.webp 800w, /assets/img/projects/idb-task-manager/ui-09-performance-report-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 56vw" width="800" height="500" alt="Team performance report. Interface design." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Team performance report. Interface design.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">03</p>
+            <h3>The task lifecycle</h3>
+            <p>Every task follows one flow, from assignment to review.</p>
+            <ul><li>Start, pause and resume.</li><li>Submit for review with notes and a file attachment.</li><li>Approve, or request a revision.</li><li>Reject or ask for an extension, then resolve the extension.</li></ul>
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <div class="fig-pair"><figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/idb-task-manager/ui-03-employee-dashboard-1600.webp" data-w="1600" data-h="1000" data-caption="Employee dashboard. Interface design." data-cursor="Expand" aria-label="Expand: Employee dashboard. Interface design.">
+                <img src="/assets/img/projects/idb-task-manager/ui-03-employee-dashboard-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-03-employee-dashboard-800.webp 800w, /assets/img/projects/idb-task-manager/ui-03-employee-dashboard-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 56vw" width="800" height="500" alt="Employee dashboard. Interface design." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Employee dashboard. Interface design.</figcaption>
+            </figure>
+<figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/idb-task-manager/ui-10-request-revisions-1600.webp" data-w="1600" data-h="1000" data-caption="Request revisions. Interface design." data-cursor="Expand" aria-label="Expand: Request revisions. Interface design.">
+                <img src="/assets/img/projects/idb-task-manager/ui-10-request-revisions-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-10-request-revisions-800.webp 800w, /assets/img/projects/idb-task-manager/ui-10-request-revisions-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 56vw" width="800" height="500" alt="Request revisions. Interface design." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Request revisions. Interface design.</figcaption>
+            </figure></div>
+          </div>
+        </article>
+
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">04</p>
+            <h3>Reports, dashboards and calendars</h3>
+            <p>Reports per employee, monthly or yearly, with early and late counts and an Excel export. A manager can only see their own reporting line.</p>
+            <ul><li>Manager dashboard with a project filter and a "View As" mode.</li><li>Individual and team calendars.</li><li>Global search.</li></ul>
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/idb-task-manager/ui-08-team-calendar-1600.webp" data-w="1600" data-h="1000" data-caption="Team calendar. Interface design." data-cursor="Expand" aria-label="Expand: Team calendar. Interface design.">
+                <img src="/assets/img/projects/idb-task-manager/ui-08-team-calendar-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-08-team-calendar-800.webp 800w, /assets/img/projects/idb-task-manager/ui-08-team-calendar-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 56vw" width="800" height="500" alt="Team calendar. Interface design." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Team calendar. Interface design.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="build-block reveal">
+          <div class="build-block__text">
+            <p class="build-block__num mono">05</p>
+            <h3>Access and data model</h3>
+            <p>Role-based access control, with the database modeled in Entity Framework. Managers land on a dashboard, employees on "My Tasks". Sign-in is delegated to the company directory.</p>
+            <ul><li>Projects with co-managers across departments.</li><li>A self-referencing manager hierarchy.</li><li>Data model: Department, Project, User, Task.</li></ul>
+            
+          </div>
+          <div class="build-block__figs" data-fig-group>
+            <div class="fig-pair"><figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/idb-task-manager/ui-05-manage-projects-1600.webp" data-w="1600" data-h="1000" data-caption="Manage projects. Interface design." data-cursor="Expand" aria-label="Expand: Manage projects. Interface design.">
+                <img src="/assets/img/projects/idb-task-manager/ui-05-manage-projects-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-05-manage-projects-800.webp 800w, /assets/img/projects/idb-task-manager/ui-05-manage-projects-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 56vw" width="800" height="500" alt="Manage projects. Interface design." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Manage projects. Interface design.</figcaption>
+            </figure>
+<figure class="fig">
+              <button class="fig__btn" type="button" data-full="/assets/img/projects/idb-task-manager/ui-06-initialize-project-1600.webp" data-w="1600" data-h="1000" data-caption="Initialize project. Interface design." data-cursor="Expand" aria-label="Expand: Initialize project. Interface design.">
+                <img src="/assets/img/projects/idb-task-manager/ui-06-initialize-project-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-06-initialize-project-800.webp 800w, /assets/img/projects/idb-task-manager/ui-06-initialize-project-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 56vw" width="800" height="500" alt="Initialize project. Interface design." loading="lazy" decoding="async">
+              </button>
+              <figcaption class="mono">Initialize project. Interface design.</figcaption>
+            </figure></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 Demo -->
+    <section class="chapter" id="demo" data-chapter="Demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-label chapter__label"><span class="num mono">04</span><h2 id="demo-title">Demo</h2></div>
+        
+        <div class="demo-head reveal">
+          <h3>Interface design</h3>
+          <p>The interface design of the platform. These are design screens with sample data, not live app screenshots.</p>
+        </div>
+        
+        <div class="gallery-wrap">
+          <div class="gallery" data-gallery tabindex="0" role="region" aria-roledescription="carousel" aria-label="Interface design. Drag, scroll, or use the arrow keys." data-cursor="Drag">
+            <div class="gallery__track">
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/idb-task-manager/ui-01-login-1600.webp" data-w="1600" data-h="1000" data-caption="Login" data-num="01">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/idb-task-manager/ui-01-login-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-01-login-800.webp 800w, /assets/img/projects/idb-task-manager/ui-01-login-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Login" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">01</span> <span class="slide__name">Login</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/idb-task-manager/ui-02-manager-dashboard-1600.webp" data-w="1600" data-h="1000" data-caption="Manager dashboard" data-num="02">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/idb-task-manager/ui-02-manager-dashboard-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-02-manager-dashboard-800.webp 800w, /assets/img/projects/idb-task-manager/ui-02-manager-dashboard-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Manager dashboard" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">02</span> <span class="slide__name">Manager dashboard</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/idb-task-manager/ui-03-employee-dashboard-1600.webp" data-w="1600" data-h="1000" data-caption="Employee dashboard" data-num="03">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/idb-task-manager/ui-03-employee-dashboard-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-03-employee-dashboard-800.webp 800w, /assets/img/projects/idb-task-manager/ui-03-employee-dashboard-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Employee dashboard" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">03</span> <span class="slide__name">Employee dashboard</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/idb-task-manager/ui-04-create-task-1600.webp" data-w="1600" data-h="1000" data-caption="Create task" data-num="04">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/idb-task-manager/ui-04-create-task-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-04-create-task-800.webp 800w, /assets/img/projects/idb-task-manager/ui-04-create-task-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Create task" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">04</span> <span class="slide__name">Create task</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/idb-task-manager/ui-05-manage-projects-1600.webp" data-w="1600" data-h="1000" data-caption="Manage projects" data-num="05">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/idb-task-manager/ui-05-manage-projects-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-05-manage-projects-800.webp 800w, /assets/img/projects/idb-task-manager/ui-05-manage-projects-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Manage projects" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">05</span> <span class="slide__name">Manage projects</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/idb-task-manager/ui-06-initialize-project-1600.webp" data-w="1600" data-h="1000" data-caption="Initialize project" data-num="06">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/idb-task-manager/ui-06-initialize-project-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-06-initialize-project-800.webp 800w, /assets/img/projects/idb-task-manager/ui-06-initialize-project-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Initialize project" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">06</span> <span class="slide__name">Initialize project</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/idb-task-manager/ui-07-project-details-1600.webp" data-w="1600" data-h="1000" data-caption="Project details" data-num="07">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/idb-task-manager/ui-07-project-details-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-07-project-details-800.webp 800w, /assets/img/projects/idb-task-manager/ui-07-project-details-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Project details" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">07</span> <span class="slide__name">Project details</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/idb-task-manager/ui-08-team-calendar-1600.webp" data-w="1600" data-h="1000" data-caption="Team calendar" data-num="08">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/idb-task-manager/ui-08-team-calendar-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-08-team-calendar-800.webp 800w, /assets/img/projects/idb-task-manager/ui-08-team-calendar-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Team calendar" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">08</span> <span class="slide__name">Team calendar</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/idb-task-manager/ui-09-performance-report-1600.webp" data-w="1600" data-h="1000" data-caption="Team performance report" data-num="09">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/idb-task-manager/ui-09-performance-report-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-09-performance-report-800.webp 800w, /assets/img/projects/idb-task-manager/ui-09-performance-report-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Team performance report" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">09</span> <span class="slide__name">Team performance report</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/idb-task-manager/ui-10-request-revisions-1600.webp" data-w="1600" data-h="1000" data-caption="Request revisions" data-num="10">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/idb-task-manager/ui-10-request-revisions-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-10-request-revisions-800.webp 800w, /assets/img/projects/idb-task-manager/ui-10-request-revisions-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Request revisions" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">10</span> <span class="slide__name">Request revisions</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            <figure class="slide">
+              <button class="slide__btn" type="button" data-cursor="Drag" data-full="/assets/img/projects/idb-task-manager/ui-11-rejection-extension-1600.webp" data-w="1600" data-h="1000" data-caption="Rejection or extension" data-num="11">
+                <span class="slide__frame"><img class="slide__img" src="/assets/img/projects/idb-task-manager/ui-11-rejection-extension-800.webp" srcset="/assets/img/projects/idb-task-manager/ui-11-rejection-extension-800.webp 800w, /assets/img/projects/idb-task-manager/ui-11-rejection-extension-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="500" alt="Rejection or extension" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="slide__cap"><span class="mono">11</span> <span class="slide__name">Rejection or extension</span><span class="sr-only">, open larger</span></span>
+              </button>
+            </figure>
+            </div>
+          </div>
+          <div class="gallery__meta wrap" style="padding-inline:0">
+            <span class="gallery__count mono">01 / 11</span>
+            <span class="gallery__bar" aria-hidden="true"><span></span></span>
+            <span class="gallery__hint mono">Drag or scroll</span>
+            <span class="gallery__nav">
+              <button type="button" data-gallery-prev aria-label="Previous image">&larr;</button>
+              <button type="button" data-gallery-next aria-label="Next image">&rarr;</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <a class="next" href="/work/hotel-reservation-system" data-next data-cursor="Next">
+        <span class="next__panel" aria-hidden="true"></span>
+        <span class="next__inner">
+          <span class="next__label mono"><span>Next project</span><span>Team lead</span></span>
+          <span class="next__title"><span>Hotel Reservation System</span><span class="next__arrow" aria-hidden="true">&rarr;</span></span>
+        </span>
+      </a>
+    </div>
+  </main>
+
+  <div class="wrap case-footer"><div data-include="footer"></div></div>
+
+  <aside class="case-bar" aria-label="Project summary">
+    <span class="case-bar__role">Solo</span>
+    <span class="case-bar__sep case-bar__sep--stack" aria-hidden="true"></span>
+    <span class="case-bar__stack">ASP.NET MVC · Entity Framework · SQL Server</span>
+    
+    <span class="case-bar__count" data-chapter-count>01 / 04 Overview</span>
+  </aside>
+
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/case.js" defer></script>
+</body>
+</html>

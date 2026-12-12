@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found, Omar Farouk</title>
+  <meta name="description" content="This page shipped without a route.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <script>
+    (function(d,w){var h=d.documentElement;h.classList.add('js');var rm=w.matchMedia('(prefers-reduced-motion: reduce)').matches,vt='onpagereveal' in w,internal=false,type='navigate';try{var n=performance.getEntriesByType('navigation')[0];if(n)type=n.type;var t=+sessionStorage.getItem('of-nav');internal=!!t&&(Date.now()-t<6000);sessionStorage.removeItem('of-nav')}catch(e){}if(!vt)h.classList.add('no-vt');var M='always',K='of-intro',seen=false;try{seen=M==='session'?!!sessionStorage.getItem(K):M==='once'?!!localStorage.getItem(K):false}catch(e){}var intro=!rm&&!seen&&(type==='reload'||(type==='navigate'&&!internal));if(intro){h.classList.add('intro');try{sessionStorage.setItem(K,1);localStorage.setItem(K,1)}catch(e){}}else if(internal&&!rm)h.classList.add('arrived');w.addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;var n=function(){};v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone&&v.updateCallbackDone.catch(n);if(intro){intro=false;v.skipTransition();return}var f=null;try{f=sessionStorage.getItem('of-vt');sessionStorage.removeItem('of-vt')}catch(x){}if(f&&f.indexOf('|')<0)f=null;var P=f?f.split('|'):[],t=P[0]||'',s=P[1]||'',sh=f?P[2]==='1':true,p=location.pathname,c=function(q){return /^\/work\//.test(q)},hm=function(q){return q==='/'||q==='/index.html'};if(!f&&w.navigation&&navigation.activation&&navigation.activation.from){try{var a=navigation.activation,q=new URL(a.from.url).pathname;s=q.replace(/^\/work\//,'').replace(/\.html$/,'');t=c(p)&&hm(q)?'zoom-in':c(q)&&hm(p)?'zoom-out':c(p)&&c(q)&&p!==q?(a.navigationType==='traverse'&&a.entry.index<a.from.index?'push-back':'push'):''}catch(x){}}if(!t)return;try{v.types.add(t)}catch(x){}var L=[],nm=function(el,k){if(el){el.style.viewTransitionName=k;L.push(el)}},vis=function(el){if(!el)return false;var r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight};if(sh&&t==='zoom-in'){nm(d.querySelector('[data-vt-target]'),'cover');nm(d.querySelector('.case-title'),'title')}else if(sh&&t==='zoom-out'&&s){var r=d.querySelector('.work-row[href="/work/'+s+'"]');if(vis(r)){nm(r,'cover');nm(r.querySelector('.work-row__title'),'title')}}var cl=function(){L.forEach(function(el){el.style.viewTransitionName=''})};v.finished.then(cl,cl)})})(document,window);
+  </script>
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <style>
+    .nf { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 36px; padding-block: 120px 40px; }
+    .nf__code { color: var(--accent); }
+    .nf h1 { font-size: clamp(44px, 8vw, 128px); line-height: .95; letter-spacing: -.04em; font-weight: 400; max-width: 14ch; }
+    .nf a.btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); transition: background-color .4s var(--ease-out), color .4s var(--ease-out); }
+    .nf a.btn:hover, .nf a.btn:focus-visible { background: var(--accent); color: #0a0a0b; }
+  </style>
+</head>
+<body id="top" data-pill-label="404">
+  <div data-include="shared"></div>
+  <main id="main" class="wrap nf">
+    <p class="nf__code mono">404</p>
+    <h1>This page shipped without a route.</h1>
+    <a class="btn" href="/">&larr; Back home</a>
+  </main>
+  <div class="wrap"><div data-include="footer"></div></div>
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

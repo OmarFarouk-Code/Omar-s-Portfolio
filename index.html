@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Omar Farouk, Software Engineer</title>
+  <meta name="description" content="Software engineer. I own problems end to end.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Omar Farouk, Software Engineer">
+  <meta property="og:description" content="Software engineer. I own problems end to end.">
+  <meta property="og:image" content="/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Omar Farouk. Software engineer. I own problems end to end.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Omar Farouk, Software Engineer">
+  <meta name="twitter:description" content="Software engineer. I own problems end to end.">
+  <meta name="twitter:image" content="/assets/img/og.png">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function(d,w){var h=d.documentElement;h.classList.add('js');var rm=w.matchMedia('(prefers-reduced-motion: reduce)').matches,vt='onpagereveal' in w,internal=false,type='navigate';try{var n=performance.getEntriesByType('navigation')[0];if(n)type=n.type;var t=+sessionStorage.getItem('of-nav');internal=!!t&&(Date.now()-t<6000);sessionStorage.removeItem('of-nav')}catch(e){}if(!vt)h.classList.add('no-vt');var M='always',K='of-intro',seen=false;try{seen=M==='session'?!!sessionStorage.getItem(K):M==='once'?!!localStorage.getItem(K):false}catch(e){}var intro=!rm&&!seen&&(type==='reload'||(type==='navigate'&&!internal));if(intro){h.classList.add('intro');try{sessionStorage.setItem(K,1);localStorage.setItem(K,1)}catch(e){}}else if(internal&&!rm)h.classList.add('arrived');w.addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;var n=function(){};v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone&&v.updateCallbackDone.catch(n);if(intro){intro=false;v.skipTransition();return}var f=null;try{f=sessionStorage.getItem('of-vt');sessionStorage.removeItem('of-vt')}catch(x){}if(f&&f.indexOf('|')<0)f=null;var P=f?f.split('|'):[],t=P[0]||'',s=P[1]||'',sh=f?P[2]==='1':true,p=location.pathname,c=function(q){return /^\/work\//.test(q)},hm=function(q){return q==='/'||q==='/index.html'};if(!f&&w.navigation&&navigation.activation&&navigation.activation.from){try{var a=navigation.activation,q=new URL(a.from.url).pathname;s=q.replace(/^\/work\//,'').replace(/\.html$/,'');t=c(p)&&hm(q)?'zoom-in':c(q)&&hm(p)?'zoom-out':c(p)&&c(q)&&p!==q?(a.navigationType==='traverse'&&a.entry.index<a.from.index?'push-back':'push'):''}catch(x){}}if(!t)return;try{v.types.add(t)}catch(x){}var L=[],nm=function(el,k){if(el){el.style.viewTransitionName=k;L.push(el)}},vis=function(el){if(!el)return false;var r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight};if(sh&&t==='zoom-in'){nm(d.querySelector('[data-vt-target]'),'cover');nm(d.querySelector('.case-title'),'title')}else if(sh&&t==='zoom-out'&&s){var r=d.querySelector('.work-row[href="/work/'+s+'"]');if(vis(r)){nm(r,'cover');nm(r.querySelector('.work-row__title'),'title')}}var cl=function(){L.forEach(function(el){el.style.viewTransitionName=''})};v.finished.then(cl,cl)})})(document,window);
+  </script>
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
+</head>
+<body id="top" data-page="home" data-pill-label="Home">
+  <a class="skip-link" href="#work">Skip to work</a>
+  <div data-include="shared"></div>
+
+  <div class="intro" aria-hidden="true"></div>
+
+  <main id="main" class="home-main">
+    <!-- Hero -->
+    <section class="hero" data-section="Home" aria-label="Introduction">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="wrap hero__wrap">
+        <div class="hero__portrait" data-hero-portrait>
+          <figure class="hero__card" data-hero-card>
+            <img class="hero__img hero__img--base" src="/assets/img/me/hero-grad-460.webp" srcset="/assets/img/me/hero-grad-400.webp 400w, /assets/img/me/hero-grad-460.webp 460w" sizes="(max-width: 900px) 46vw, 320px" width="460" height="575" alt="Omar Farouk in his graduation gown and blue stole" decoding="async">
+            <img class="hero__img hero__img--color" src="/assets/img/me/hero-grad-460.webp" srcset="/assets/img/me/hero-grad-400.webp 400w, /assets/img/me/hero-grad-460.webp 460w" sizes="(max-width: 900px) 46vw, 320px" width="460" height="575" alt="" aria-hidden="true" decoding="async">
+            <figcaption class="hero__chip mono">Graduation, 2026</figcaption>
+          </figure>
+        </div>
+        <h1 class="hero__name" aria-label="Omar Farouk" data-hero-name>
+          <span class="hero__line" aria-hidden="true">Omar</span>
+          <span class="hero__line" aria-hidden="true">Farouk</span>
+        </h1>
+        <p class="hero__line-under" data-hero-sub>Software engineer. I own problems end to end.</p>
+        <a class="scroll-cue" href="#work" aria-label="Scroll to work">
+          <span class="mono">Scroll</span>
+          <span class="scroll-cue__track" aria-hidden="true"><span class="scroll-cue__line"></span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section id="work" class="work" data-section="Work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-label"><span class="num mono">01</span><h2 id="work-title">Work</h2></div>
+        <ul class="work-list" data-work-list>
+          <li>
+            <a class="work-row" href="/work/loqma" data-project="loqma" data-cursor="View" aria-describedby="desc-loqma">
+              <span class="work-row__idx mono">01</span>
+              <span class="work-row__title">Loqma</span>
+              <span class="work-row__role mono">Team leader</span>
+              <span class="work-row__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <span class="sr-only" id="desc-loqma">A food ordering and delivery platform built by four teams, which I led.</span>
+          </li>
+          <li>
+            <a class="work-row" href="/work/idb-task-manager" data-project="idb" data-cursor="View" aria-describedby="desc-idb">
+              <span class="work-row__idx mono">02</span>
+              <span class="work-row__title">IDB Task Manager</span>
+              <span class="work-row__role mono">Solo</span>
+              <span class="work-row__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <span class="sr-only" id="desc-idb">A task management platform for employee appraisals, built solo during my IDB internship.</span>
+          </li>
+          <li>
+            <a class="work-row" href="/work/hotel-reservation-system" data-project="hotel" data-cursor="View" aria-describedby="desc-hotel">
+              <span class="work-row__idx mono">03</span>
+              <span class="work-row__title">Hotel Reservation System</span>
+              <span class="work-row__role mono">Team lead</span>
+              <span class="work-row__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <span class="sr-only" id="desc-hotel">A hotel reservation system in Java and JavaFX, built by a team of five that I led.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Cover cards. One floating card on desktop; JS clones each into its row as an inline card on touch -->
+      <div class="work-card" aria-hidden="true" data-work-card>
+        <div class="work-card__inner">
+          <article class="cover" data-cover="loqma">
+            <div class="cover__art"><img src="/assets/img/covers/loqma.svg" alt="" width="480" height="300" decoding="async"></div>
+            <div class="cover__body">
+              <p class="cover__line">A food ordering and delivery platform built by four teams, which I led.</p>
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Bootstrap</span><span class="tag">JavaScript</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span></div>
+            </div>
+          </article>
+          <article class="cover" data-cover="idb">
+            <div class="cover__art"><img src="/assets/img/covers/idb.svg" alt="" width="480" height="300" decoding="async"></div>
+            <div class="cover__body">
+              <p class="cover__line">A task management platform for employee appraisals, built solo during my IDB internship.</p>
+              <div class="tags"><span class="tag">ASP.NET MVC</span><span class="tag">Entity Framework</span><span class="tag">SQL Server</span></div>
+            </div>
+          </article>
+          <article class="cover" data-cover="hotel">
+            <div class="cover__art"><img src="/assets/img/covers/hotel.svg" alt="" width="480" height="300" decoding="async"></div>
+            <div class="cover__body">
+              <p class="cover__line">A hotel reservation system in Java and JavaFX, built by a team of five that I led.</p>
+              <div class="tags"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">OOP</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about" data-section="About" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-label"><span class="num mono">02</span><h2 id="about-title">About</h2></div>
+        <div class="about__grid">
+          <p class="about__statement" data-about-text>I'm a Computer &amp; AI Engineering student at Ain Shams University and the University of East London. I like owning a problem end to end and shipping something that actually works. At my IDB internship I built a full task management platform solo, from requirements to deployment.</p>
+          <figure class="about__portrait" data-portrait>
+            <div class="about__frame">
+              <img src="/assets/img/me/portrait-idb-760.webp" srcset="/assets/img/me/portrait-idb-480.webp 480w, /assets/img/me/portrait-idb-760.webp 760w" sizes="(max-width: 760px) 72vw, 340px" width="760" height="950" alt="Omar Farouk in a suit, holding his IDB certificate of completion beside the Industrial Development Bank banner" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="mono">IDB internship, Jul. 2026</figcaption>
+          </figure>
+        </div>
+        <ul class="about__facts">
+          <li><span class="about__dot" aria-hidden="true"></span>B.Eng. Computer and Artificial Intelligence Engineering, 2025 to 2029</li>
+          <li><span class="about__dot" aria-hidden="true"></span>Cairo, Egypt</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="skills" data-section="Skills" aria-labelledby="skills-title" data-skills>
+      <div class="wrap">
+        <div class="section-label"><span class="num mono">03</span><h2 id="skills-title">Skills</h2></div>
+        <div class="skills__head">
+          <p class="skills__lead">The stack, loosely held.</p>
+          <p class="skills__hint mono" data-skills-hint aria-hidden="true">Drag, throw, poke.</p>
+        </div>
+        <div class="skills__lists" data-skills-list>
+          <div class="skills__group" data-cat="lang">
+            <h3 class="skills__cat mono">Languages</h3>
+            <ul>
+              <li class="skill skill--lang" data-used="Hotel Reservation System">Java</li>
+              <li class="skill skill--lang">C++</li>
+              <li class="skill skill--lang" data-used="Weather Forecast Application">Python</li>
+              <li class="skill skill--lang" data-used="IDB Task Manager">C#</li>
+              <li class="skill skill--lang" data-used="Loqma">JavaScript</li>
+            </ul>
+          </div>
+          <div class="skills__group" data-cat="web">
+            <h3 class="skills__cat mono">Web &amp; Backend</h3>
+            <ul>
+              <li class="skill skill--web" data-used="IDB Task Manager">ASP.NET MVC</li>
+              <li class="skill skill--web" data-used="IDB Task Manager">Entity Framework</li>
+              <li class="skill skill--web" data-used="Loqma">Spring Boot</li>
+              <li class="skill skill--web" data-used="Loqma">HTML5</li>
+              <li class="skill skill--web" data-used="Loqma">CSS</li>
+              <li class="skill skill--web" data-used="Loqma">Bootstrap</li>
+              <li class="skill skill--web">SASS</li>
+            </ul>
+          </div>
+          <div class="skills__group" data-cat="db">
+            <h3 class="skills__cat mono">Databases</h3>
+            <ul>
+              <li class="skill skill--db" data-used="IDB Task Manager">Microsoft SQL Server</li>
+              <li class="skill skill--db" data-used="Loqma">MySQL</li>
+              <li class="skill skill--db">Database Design</li>
+            </ul>
+          </div>
+          <div class="skills__group" data-cat="tool">
+            <h3 class="skills__cat mono">Tools &amp; Other</h3>
+            <ul>
+              <li class="skill skill--tool">Git/GitHub</li>
+              <li class="skill skill--tool" data-used="Hotel Reservation System">JavaFX</li>
+              <li class="skill skill--tool" data-used="Weather Forecast Application">Tkinter</li>
+              <li class="skill skill--tool">Problem Solving</li>
+              <li class="skill skill--tool" data-used="Hotel Reservation System">OOP</li>
+              <li class="skill skill--tool">Agile Workflows</li>
+            </ul>
+          </div>
+        </div>
+        <div class="skills__pit" data-pit aria-hidden="true"></div>
+        <ul class="skills__legend mono" aria-hidden="true">
+          <li><span class="skill skill--lang skills__swatch"></span>Languages</li>
+          <li><span class="skill skill--web skills__swatch"></span>Web &amp; Backend</li>
+          <li><span class="skill skill--db skills__swatch"></span>Databases</li>
+          <li><span class="skill skill--tool skills__swatch"></span>Tools &amp; Other</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="experience" data-section="Experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <div class="section-label"><span class="num mono">04</span><h2 id="exp-title">Experience</h2></div>
+        <ol class="timeline" data-timeline>
+          <li class="timeline__rail" aria-hidden="true"><span class="timeline__progress" data-timeline-progress></span></li>
+          <li class="entry">
+            <span class="entry__dot" aria-hidden="true"></span>
+            <p class="entry__dates mono">Jul. 2026</p>
+            <div class="entry__main">
+              <h3 class="entry__role">Software Engineer Intern</h3>
+              <p class="entry__place">Industrial Development Bank (IDB)</p>
+              <p class="entry__text">Built a task management platform for employee appraisals, solo, in ASP.NET MVC with SQL Server. Wrote the BRD and PID. Designed an automated performance engine and role-based access control. Deployed and live-tested on IDB's test server.</p>
+            </div>
+          </li>
+          <li class="entry">
+            <span class="entry__dot" aria-hidden="true"></span>
+            <p class="entry__dates mono">Oct. 2026 to present</p>
+            <div class="entry__main">
+              <h3 class="entry__role">Problem Solving Trainee</h3>
+              <p class="entry__place">ASUFE CPC</p>
+              <p class="entry__text">Competitive programming, data structures and algorithms, time and space complexity.</p>
+            </div>
+          </li>
+          <li class="entry">
+            <span class="entry__dot" aria-hidden="true"></span>
+            <p class="entry__dates mono">Aug. 2026 to present</p>
+            <div class="entry__main">
+              <h3 class="entry__role">Frontend Engineer Trainee</h3>
+              <p class="entry__place">Almdrasa</p>
+              <p class="entry__text">HTML, CSS, JavaScript. Built and deployed responsive projects, progressing toward React.</p>
+            </div>
+          </li>
+          <li class="entry">
+            <span class="entry__dot" aria-hidden="true"></span>
+            <p class="entry__dates mono">Jul. 2025 to Aug. 2025</p>
+            <div class="entry__main">
+              <h3 class="entry__role">Programming Teaching Assistant</h3>
+              <p class="entry__place">Rehab Club Summer Camp</p>
+              <p class="entry__text">Designed and delivered a 4-week Scratch curriculum for 30 students aged 11 to 14. All 30 published a finished project.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact: revealed underneath as the page slides away -->
+  <section id="contact" class="contact" data-section="Contact" aria-labelledby="contact-title" data-contact>
+    <div class="wrap contact__wrap" data-contact-inner>
+      <div class="section-label"><span class="num mono">05</span><h2 id="contact-title">Contact</h2></div>
+      <p class="contact__status"><span class="contact__pulse" aria-hidden="true"></span>Open to internships and part-time roles</p>
+      <p class="contact__big" aria-hidden="true">Let's talk.</p>
+      <p class="sr-only">Let's talk.</p>
+      <div class="contact__email-wrap" data-magnet>
+        <button class="contact__email" type="button" data-copy="omarrfaroukk1212@gmail.com" data-cursor="Copy" aria-describedby="copy-hint">
+          <span data-magnet-inner>omarrfaroukk1212@gmail.com</span>
+        </button>
+        <span class="sr-only" id="copy-hint">Copies the email address</span>
+      </div>
+      <ul class="contact-rows" data-contact-rows>
+        <li><a class="contact-row" href="https://www.linkedin.com/in/engomarfarouk" target="_blank" rel="noopener" data-cursor="Open">
+          <span class="contact-row__name">LinkedIn</span><span class="contact-row__val mono">linkedin.com/in/engomarfarouk</span><span class="contact-row__arrow" aria-hidden="true">&nearr;</span>
+        </a></li>
+        <li><a class="contact-row" href="https://github.com/OmarFarouk-Code" target="_blank" rel="noopener" data-cursor="Open">
+          <span class="contact-row__name">GitHub</span><span class="contact-row__val mono">github.com/OmarFarouk-Code</span><span class="contact-row__arrow" aria-hidden="true">&nearr;</span>
+        </a></li>
+        <li><a class="contact-row" href="mailto:omarrfaroukk1212@gmail.com" data-cursor="Write">
+          <span class="contact-row__name">Email</span><span class="contact-row__val mono">omarrfaroukk1212@gmail.com</span><span class="contact-row__arrow" aria-hidden="true">&nearr;</span>
+        </a></li>
+      </ul>
+      <p class="contact__clock mono" data-clock>Cairo</p>
+      <div data-include="footer"></div>
+    </div>
+  </section>
+
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/home.js" defer></script>
+</body>
+</html>
