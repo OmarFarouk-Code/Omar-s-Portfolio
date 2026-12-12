@@ -14,6 +14,16 @@
     var rand = function (a, b) { return a + Math.random() * (b - a); };
     var engine = M.Engine.create({ enableSleeping: true });
     var world = engine.world;
+    // Collision taps when sound is on (OF.sfx is a no-op otherwise)
+    M.Events.on(engine, 'collisionStart', function (ev) {
+      var best = 0;
+      ev.pairs.forEach(function (p) {
+        var a = p.bodyA.velocity, b = p.bodyB.velocity;
+        var s = Math.hypot(a.x - b.x, a.y - b.y);
+        if (s > best) best = s;
+      });
+      if (best > 2.2 && OF.sfx) OF.sfx('thud', { v: Math.min(1, best / 14) });
+    });
 
     var catName = {};
     skillsSec.querySelectorAll('.skills__group').forEach(function (g) {

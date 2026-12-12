@@ -402,10 +402,81 @@
     });
     magnet.addEventListener('pointerleave', function () { xTo(0); yTo(0); ixTo(0); iyTo(0); });
   }
+  // Liquid fill: starts where the cursor enters, drains toward where it leaves
+  if (emailBtn && FINE && !RM) {
+    var fillAt = function (e) {
+      var r = emailBtn.getBoundingClientRect();
+      emailBtn.style.setProperty('--fx', (e.clientX - r.left).toFixed(0) + 'px');
+      emailBtn.style.setProperty('--fy', (e.clientY - r.top).toFixed(0) + 'px');
+      emailBtn.style.setProperty('--fd', (Math.hypot(r.width, r.height) * 2.2).toFixed(0) + 'px');
+    };
+    emailBtn.addEventListener('pointerenter', function (e) { fillAt(e); emailBtn.classList.add('is-filled'); });
+    emailBtn.addEventListener('pointerleave', function (e) { fillAt(e); emailBtn.classList.remove('is-filled'); });
+  }
+
+  // "Let's talk." letters lean and stretch toward the cursor, then spring back
+  var big = d.querySelector('.contact__big');
+  if (big && !RM) {
+    var bigText = big.textContent;
+    big.textContent = '';
+    var mls = bigText.split('').map(function (ch) {
+      var s = d.createElement('span');
+      s.className = 'ml' + (ch === ' ' ? ' ml--sp' : '');
+      s.textContent = ch === ' ' ? ' ' : ch;
+      big.appendChild(s);
+      return { el: s, x: 0, y: 0, sy: 1, vx: 0, vy: 0, vs: 0, cx: 0, cy: 0 };
+    });
+    var px2 = -9999, py2 = -9999, bRaf = 0, burstT = 0;
+    var measureBig = function () {
+      mls.forEach(function (m) {
+        var r = m.el.getBoundingClientRect();
+        m.cx = r.left + r.width / 2 - m.x; m.cy = r.top + r.height / 2 - m.y;
+      });
+    };
+    var bigStep = function () {
+      bRaf = 0;
+      measureBig();
+      var R = 220, moving = false, burst = burstT > 0;
+      if (burstT > 0) burstT--;
+      mls.forEach(function (m) {
+        var dx = px2 - m.cx, dy = py2 - m.cy, dist = Math.hypot(dx, dy);
+        var tx = 0, ty = 0, ts = 1;
+        if (dist < R) {
+          var f = 1 - dist / R;
+          f = f * f * (3 - 2 * f);
+          var sgn = burst ? -1 : 1; // a tap pushes them away instead
+          tx = sgn * (dx / (dist || 1)) * 14 * f;
+          ty = sgn * (dy / (dist || 1)) * 14 * f;
+          ts = 1 + 0.12 * f * (burst ? -0.6 : 1);
+        }
+        m.vx = (m.vx + (tx - m.x) * 0.12) * 0.78;
+        m.vy = (m.vy + (ty - m.y) * 0.12) * 0.78;
+        m.vs = (m.vs + (ts - m.sy) * 0.12) * 0.78;
+        m.x += m.vx; m.y += m.vy; m.sy += m.vs;
+        if (Math.abs(m.x - tx) > 0.05 || Math.abs(m.y - ty) > 0.05 || Math.abs(m.sy - ts) > 0.001 || Math.abs(m.vx) > 0.05) moving = true;
+        m.el.style.transform = 'translate3d(' + m.x.toFixed(2) + 'px,' + m.y.toFixed(2) + 'px,0) scaleY(' + m.sy.toFixed(3) + ')';
+      });
+      if (moving || burstT > 0) bRaf = requestAnimationFrame(bigStep);
+    };
+    var wakeBig = function () { if (!bRaf) bRaf = requestAnimationFrame(bigStep); };
+    var contactSec = d.querySelector('[data-contact]') || big;
+    contactSec.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      px2 = e.clientX; py2 = e.clientY; wakeBig();
+    }, { passive: true });
+    contactSec.addEventListener('pointerleave', function () { px2 = py2 = -9999; wakeBig(); });
+    // Touch: a tap near the letters gives them a short push
+    contactSec.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse') return;
+      px2 = e.clientX; py2 = e.clientY; burstT = 14; wakeBig();
+      setTimeout(function () { px2 = py2 = -9999; wakeBig(); }, 260);
+    }, { passive: true });
+  }
+
   if (emailBtn) {
     emailBtn.addEventListener('click', function () {
       var email = emailBtn.getAttribute('data-copy');
-      var done = function () { OF.toast && OF.toast('Email copied. Talk soon.'); };
+      var done = function () { OF.toast && OF.toast('Email copied. Talk soon.'); if (OF.sfx) OF.sfx('pop'); };
       var fallback = function () {
         var ta = d.createElement('textarea');
         ta.value = email; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';

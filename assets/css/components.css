@@ -528,3 +528,42 @@ html:active-view-transition-type(push-back)::view-transition-new(root) { animati
 }
 .site-footer .mono { text-transform: none; font-size: 12.5px; }
 .site-footer a:hover { color: var(--text); }
+.site-footer__end { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 10px 22px; }
+@media (max-width: 760px) {
+  .site-footer { flex-direction: column; align-items: flex-start; }
+  .site-footer__end { justify-content: flex-start; }
+}
+
+/* ============ Blueprint mode (hold D): canvas drawn by assets/js/blueprint.js ============ */
+.bp-canvas {
+  position: fixed; inset: 0;
+  z-index: 60; /* over the content and nav pill, under the toast and cursor */
+  pointer-events: none;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.3s var(--ease-out), visibility 0s linear 0.3s;
+}
+html.blueprint .bp-canvas { opacity: 1; visibility: visible; transition: opacity 0.3s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .bp-canvas, html.blueprint .bp-canvas { transition: none; } }
+
+/* ============ Lights off: the page goes dark except a flashlight at the cursor ============ */
+.lights-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text-muted);
+}
+.lights-toggle:hover { color: var(--text); }
+.lights-toggle__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  border: 1px solid currentColor;
+  transition: background-color 0.3s;
+}
+.lights-toggle[aria-pressed="true"] .lights-toggle__dot { background: var(--accent); border-color: var(--accent); }
+.lights {
+  position: fixed; inset: 0;
+  z-index: 45; /* over the content, under the nav pill, toast and cursor */
+  pointer-events: none;
+  background: radial-gradient(circle var(--lr, 190px) at var(--lx, 50%) var(--ly, 50%),
+    rgba(4, 4, 5, 0) 0%, rgba(4, 4, 5, 0.25) 45%, rgba(4, 4, 5, 0.965) 100%);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.6s var(--ease-out), visibility 0s linear 0.6s;
+}
+html.lights-off .lights { opacity: 1; visibility: visible; transition: opacity 0.6s var(--ease-out); }

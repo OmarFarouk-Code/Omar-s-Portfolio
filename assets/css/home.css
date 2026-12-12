@@ -503,6 +503,24 @@ html.js:not(.contact-ready) [data-contact-inner] { opacity: 0; }
 .contact__email span { display: inline-block; will-change: transform; overflow-wrap: anywhere; }
 .contact__email:hover, .contact__email:focus-visible { background: var(--accent); color: #0a0a0b; }
 
+/* Liquid fill: a circle swells from where the cursor enters and drains where it leaves */
+html.has-cursor .contact__email { position: relative; overflow: hidden; isolation: isolate; }
+html.has-cursor .contact__email:hover { background: transparent; }
+html.has-cursor .contact__email::before {
+  content: ""; position: absolute; z-index: -1;
+  left: var(--fx, 50%); top: var(--fy, 50%);
+  width: 0; height: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+  transition: width 0.55s var(--ease-out), height 0.55s var(--ease-out);
+}
+html.has-cursor .contact__email.is-filled::before { width: var(--fd, 900px); height: var(--fd, 900px); }
+
+/* "Let's talk." letters lean toward the cursor */
+.contact__big .ml { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
+.contact__big .ml--sp { width: 0.24em; }
+
 .contact-rows { margin-top: clamp(24px, 5vh, 56px); border-top: 1px solid var(--line); }
 .contact-rows li { border-bottom: 1px solid var(--line); }
 .contact-row {

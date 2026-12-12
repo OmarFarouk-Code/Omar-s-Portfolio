@@ -359,3 +359,26 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 }
 
 .case-footer { position: relative; z-index: var(--z-content); padding-bottom: 76px; }
+
+/* ============ 3D laptop (assets/js/laptop.js, built from src/laptop.js) ============ */
+.case-hero__laptop {
+  position: absolute;
+  right: 0; top: 50%;
+  width: min(54vw, 860px);
+  aspect-ratio: 4 / 3;
+  transform: translateY(-48%);
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out);
+  z-index: 0;
+}
+.case-hero__laptop canvas { display: block; width: 100% !important; height: 100% !important; }
+.case-hero__laptop.is-over { cursor: pointer; }
+.case-hero__art { transition: opacity 0.9s var(--ease-out); }
+.case-hero.has-laptop .case-hero__laptop { opacity: 1; }
+.case-hero.has-laptop .case-hero__art { opacity: 0; }
+.case-hero__inner { z-index: 1; pointer-events: none; }
+.case-hero__inner a, .case-hero__inner button { pointer-events: auto; }
+/* Small screens: it fills the empty space above the title (absolute, so nothing shifts) */
+@media (max-width: 760px) {
+  .case-hero__laptop { right: 50%; top: 64px; width: min(100vw, 520px); aspect-ratio: 4 / 3; transform: translateX(50%); max-height: 42svh; }
+}

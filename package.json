@@ -1,0 +1,13 @@
+{
+  "name": "omar-farouk-portfolio",
+  "private": true,
+  "description": "Static site. Only the 3D laptop is bundled: run `npm run build:laptop` after editing src/laptop.js.",
+  "scripts": {
+    "build:laptop": "esbuild src/laptop.js --bundle --minify --format=iife --target=es2019 --legal-comments=none --outfile=assets/js/laptop.js",
+    "dev": "node .claude/serve.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "^0.170.0"
+  }
+}

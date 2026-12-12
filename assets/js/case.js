@@ -372,4 +372,16 @@
   });
 
   if (w.ScrollTrigger) w.addEventListener('load', function () { ScrollTrigger.refresh(); });
+
+  /* ---------- 3D laptop: loads after the page, so it never delays the first paint ---------- */
+  if (d.querySelector('[data-laptop]')) {
+    var loadLaptop = function () {
+      var s = d.createElement('script');
+      s.src = '/assets/js/laptop.js';
+      s.async = true;
+      d.head.appendChild(s);
+    };
+    var whenIdle = function () { if ('requestIdleCallback' in w) requestIdleCallback(loadLaptop, { timeout: 1200 }); else setTimeout(loadLaptop, 300); };
+    if (d.readyState === 'complete') whenIdle(); else w.addEventListener('load', whenIdle);
+  }
 })();

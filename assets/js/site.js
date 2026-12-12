@@ -37,7 +37,12 @@
     '<div class="toast" role="status" aria-live="polite"></div>';
   var footer =
     '<footer class="site-footer"><span class="mono">&copy; 2026 Omar Farouk</span>' +
-    '<a class="mono link-underline" href="#top" data-back-top>Back to top</a></footer>';
+    '<span class="site-footer__end">' +
+      '<button class="lights-toggle mono" type="button" data-sound aria-pressed="false"><span class="lights-toggle__dot" aria-hidden="true"></span><span data-sound-text>Sound off</span></button>' +
+      '<button class="lights-toggle mono" type="button" data-blueprint aria-pressed="false" title="Or hold D"><span class="lights-toggle__dot" aria-hidden="true"></span><span>Blueprint</span></button>' +
+      '<button class="lights-toggle mono" type="button" data-lights aria-pressed="false"><span class="lights-toggle__dot" aria-hidden="true"></span><span data-lights-text>Lights off</span></button>' +
+      '<a class="mono link-underline" href="#top" data-back-top>Back to top</a>' +
+    '</span></footer>';
 
   d.querySelectorAll('[data-include="shared"]').forEach(function (el) { el.outerHTML = shared; });
   d.querySelectorAll('[data-include="footer"]').forEach(function (el) { el.outerHTML = footer; });
@@ -358,6 +363,130 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('is-shown'); }, 2600);
   };
+
+  /* ---------- Lights off ----------
+     A flashlight around the cursor (or finger). Toggle with the footer button
+     or the L key; it lasts for the visit, across pages. */
+  var lights = d.createElement('div');
+  lights.className = 'lights';
+  lights.setAttribute('aria-hidden', 'true');
+  d.body.appendChild(lights);
+  var lightsOn = false, lx = w.innerWidth / 2, ly = w.innerHeight / 2, lcx = lx, lcy = ly, lRaf = 0;
+  var lightsTick = function () {
+    lRaf = 0;
+    var k = RM ? 1 : 0.2;
+    lcx += (lx - lcx) * k; lcy += (ly - lcy) * k;
+    lights.style.setProperty('--lx', lcx.toFixed(1) + 'px');
+    lights.style.setProperty('--ly', lcy.toFixed(1) + 'px');
+    if (lightsOn && (Math.abs(lx - lcx) > 0.3 || Math.abs(ly - lcy) > 0.3)) lRaf = requestAnimationFrame(lightsTick);
+  };
+  var kickLights = function () { if (lightsOn && !lRaf) lRaf = requestAnimationFrame(lightsTick); };
+  var setLights = function (on, announce) {
+    lightsOn = on;
+    h.classList.toggle('lights-off', on);
+    d.querySelectorAll('[data-lights]').forEach(function (b) {
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var t = b.querySelector('[data-lights-text]');
+      if (t) t.textContent = on ? 'Lights on' : 'Lights off';
+    });
+    try { if (on) sessionStorage.setItem('of-lights', '1'); else sessionStorage.removeItem('of-lights'); } catch (e) {}
+    if (announce && OF.toast) OF.toast(on ? 'Lights off. Press L to turn them back on' : 'Lights on');
+    lcx = lx; lcy = ly;
+    lightsTick();
+  };
+  w.addEventListener('pointermove', function (e) { lx = e.clientX; ly = e.clientY; kickLights(); }, { passive: true });
+  w.addEventListener('pointerdown', function (e) { lx = e.clientX; ly = e.clientY; kickLights(); }, { passive: true });
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-lights]');
+    if (b) { setLights(!lightsOn, true); OF.sfx('switch', { on: lightsOn }); }
+  });
+  var plainKey = function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return false;
+    var t = e.target;
+    return !(t && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName)));
+  };
+  d.addEventListener('keydown', function (e) {
+    if (e.key !== 'l' && e.key !== 'L') return;
+    if (e.repeat || !plainKey(e)) return;
+    setLights(!lightsOn, true);
+    OF.sfx('switch', { on: lightsOn });
+  });
+  try { if (sessionStorage.getItem('of-lights')) setLights(true, false); } catch (e) {}
+
+  var loadScript = function (src) {
+    return new Promise(function (resolve, reject) {
+      var s = d.createElement('script');
+      s.src = src; s.async = true; s.onload = resolve; s.onerror = reject;
+      d.head.appendChild(s);
+    });
+  };
+
+  /* ---------- Sound (off by default) ----------
+     OF.sfx is a no-op until the visitor turns sound on; then
+     assets/js/sound.js loads and synthesizes everything with Web Audio. */
+  OF.sfx = function () {};
+  var soundOn = false, soundLoad = null;
+  var setSound = function (on, byClick) {
+    soundOn = on;
+    d.querySelectorAll('[data-sound]').forEach(function (b) {
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var t = b.querySelector('[data-sound-text]');
+      if (t) t.textContent = on ? 'Sound on' : 'Sound off';
+    });
+    try { if (on) localStorage.setItem('of-sound', '1'); else localStorage.removeItem('of-sound'); } catch (e) {}
+    if (on) {
+      (soundLoad || (soundLoad = loadScript('/assets/js/sound.js'))).then(function () {
+        if (!soundOn || !OF.sound) return;
+        OF.sound.enable(byClick);
+        if (byClick) OF.sfx('switch', { on: true });
+      }, function () { soundLoad = null; });
+    } else if (OF.sound) OF.sound.disable();
+  };
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-sound]');
+    if (b) setSound(!soundOn, true);
+  });
+  try { if (localStorage.getItem('of-sound')) setSound(true, false); } catch (e) {}
+
+  /* ---------- Blueprint mode ----------
+     Hold D to see the page as a wireframe with real sizes, fonts and spacing.
+     Double-tap D (or the footer button) keeps it on; D or Esc turns it off.
+     The drawing code (assets/js/blueprint.js) loads on first use. */
+  var bpOn = false, bpLocked = false, bpHeld = false, bpTap = 0, bpLoad = null, bpTold = false;
+  var setBlueprint = function (on) {
+    if (on === bpOn) return;
+    bpOn = on;
+    d.querySelectorAll('[data-blueprint]').forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    OF.sfx('switch', { on: on });
+    OF.sfx(on ? 'hum-start' : 'hum-stop');
+    if (on && !bpTold) { bpTold = true; OF.toast('Blueprint mode. Hold D to look under the hood, double-tap to keep it'); }
+    (bpLoad || (bpLoad = loadScript('/assets/js/blueprint.js'))).then(function () {
+      if (OF.blueprint) OF.blueprint.set(bpOn);
+    }, function () { bpLoad = null; });
+  };
+  d.addEventListener('keydown', function (e) {
+    if (h.classList.contains('intro')) return;
+    if (e.key === 'Escape' && bpOn) { bpLocked = false; setBlueprint(false); return; }
+    if (e.key !== 'd' && e.key !== 'D') return;
+    if (e.repeat || !plainKey(e)) return;
+    var now = Date.now();
+    if (bpLocked) { bpLocked = false; bpHeld = false; setBlueprint(false); return; }
+    if (now - bpTap < 380) { bpLocked = true; setBlueprint(true); OF.toast('Blueprint locked. Press D or Esc to exit'); return; }
+    bpTap = now; bpHeld = true;
+    setBlueprint(true);
+  });
+  d.addEventListener('keyup', function (e) {
+    if (e.key !== 'd' && e.key !== 'D') return;
+    if (bpHeld && !bpLocked) setBlueprint(false);
+    bpHeld = false;
+  });
+  w.addEventListener('blur', function () { if (bpHeld && !bpLocked) setBlueprint(false); bpHeld = false; });
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-blueprint]');
+    if (!b) return;
+    bpLocked = !bpOn;
+    setBlueprint(!bpOn);
+  });
 
   /* ---------- Back to top ---------- */
   d.querySelectorAll('[data-back-top]').forEach(function (a) {

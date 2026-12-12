@@ -1,6 +1,6 @@
 # Omar Farouk, portfolio
 
-Plain HTML, CSS and JavaScript. GSAP (with ScrollTrigger) and Lenis are vendored in `assets/vendor`. Fonts are self-hosted in `assets/fonts`. There is no build step.
+Plain HTML, CSS and JavaScript. GSAP (with ScrollTrigger) and Lenis are vendored in `assets/vendor`. Fonts are self-hosted in `assets/fonts`. There is no build step, except the 3D laptop bundle (see below).
 
 ## Run locally
 
@@ -52,3 +52,29 @@ The outgoing page picks the type in `pageswap` (`assets/js/site.js`); the incomi
 ## Skills pit
 
 The grouped list in the Skills section of `index.html` is the content. With motion allowed, `assets/vendor/matter.min.js` and `assets/js/pit.js` load when the section is about a screen away and turn the list into draggable pills. Edit skills in the list; a `data-used` attribute sets the "Used in" tooltip.
+
+## 3D laptop on case pages
+
+Each case hero lists its screenshots in `data-laptop` (comma-separated). After the page loads, `assets/js/case.js` loads `assets/js/laptop.js`: a Three.js laptop that opens, tilts with the cursor, cycles those screenshots and scrolls to the Demo chapter on click. Without WebGL the flat hero art stays; with reduced motion it renders one still frame.
+
+`assets/js/laptop.js` is built from `src/laptop.js`, and is the site's only build step:
+
+```
+npm install
+npm run build:laptop
+```
+
+Commit the rebuilt `assets/js/laptop.js`; Vercel serves it as is (`src/` and `node_modules/` are not deployed).
+
+## Lights off and contact touches
+
+- Lights off: the footer button or the `L` key darkens the page down to a flashlight at the cursor. It stays on across pages for the visit (sessionStorage `of-lights`). Code in `assets/js/site.js` ("Lights off"), styles in `components.css`.
+- "Let's talk." letters lean toward the cursor (a tap pushes them on touch), and the email button fills from where the cursor enters. Code in `assets/js/home.js`.
+
+## Blueprint mode
+
+Hold `D` to see the page as a wireframe: a 12-column grid, rulers, every section, heading, image and button outlined with its real size and font, and a devtools-style box model under the cursor. Double-tap `D` (or the footer "Blueprint" button) keeps it on; `D` or Esc turns it off. The drawing lives in `assets/js/blueprint.js`, which loads on first use.
+
+## Sounds
+
+Off by default. The footer "Sound off" button turns them on, and the choice is remembered (localStorage `of-sound`). `assets/js/sound.js` loads only then and synthesizes everything with Web Audio: hover ticks, clicks, a whoosh on page changes, switch clicks, a hum in Blueprint mode, taps when skill pills collide and a pop when the email is copied. Call `OF.sfx(name)` from any script; it does nothing while sound is off. Browsers only start audio after a click or key press, so on a new page sounds begin with the first interaction.
