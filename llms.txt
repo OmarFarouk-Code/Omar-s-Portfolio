@@ -1,0 +1,31 @@
+# Omar Farouk
+
+> Omar Farouk is a software engineer and Computer & AI Engineering student at Ain Shams University and the University of East London. He likes owning a problem end to end and shipping something that actually works.
+
+Portfolio: https://omar-farouk.vercel.app/
+GitHub: https://github.com/OmarFarouk-Code
+LinkedIn: https://www.linkedin.com/in/engomarfarouk
+
+## Projects
+
+- [Loqma](https://omar-farouk.vercel.app/work/loqma): A food ordering and delivery platform built by four teams, which Omar led. He led the whole project across all four teams: owner, admin, driver and auth, customer. HTML, CSS, Bootstrap, vanilla JavaScript, Java Spring Boot, MySQL.
+- [IDB Task Manager](https://omar-farouk.vercel.app/work/idb-task-manager): A task management platform for employee appraisals, built solo during his IDB internship. ASP.NET MVC, Entity Framework, SQL Server.
+- [Hotel Reservation System](https://omar-farouk.vercel.app/work/hotel-reservation-system): A hotel reservation system in Java and JavaFX, built by a team of five that Omar led.
+
+## Experience
+
+- Software Engineer Intern, Industrial Development Bank (IDB), Jul. 2026: built a task management platform for employee appraisals, solo, in ASP.NET MVC with SQL Server. Wrote the BRD and PID. Designed an automated performance engine and role-based access control. Deployed and live-tested on IDB's test server.
+- Problem Solving Trainee, ASUFE CPC, Oct. 2026 to present: competitive programming, data structures and algorithms, time and space complexity.
+- Frontend Engineer Trainee, Almdrasa, Aug. 2026 to present: HTML, CSS, JavaScript. Built and deployed responsive projects, progressing toward React.
+- Programming Teaching Assistant, Rehab Club Summer Camp, Jul. 2025 to Aug. 2025: designed and delivered a 4-week Scratch curriculum for 30 students aged 11 to 14. All 30 published a finished project.
+
+## Skills
+
+- Languages: Java, C++, Python, C#, JavaScript
+- Web & Backend: ASP.NET MVC, Entity Framework, Spring Boot, HTML5, CSS, Bootstrap, SASS
+- Databases: Microsoft SQL Server, MySQL, Database Design
+- Tools & Other: Git/GitHub, JavaFX, Tkinter, Problem Solving, OOP, Agile Workflows
+
+## Contact
+
+Open to internships and part-time roles. Contact through the portfolio's Contact section, GitHub or LinkedIn.
