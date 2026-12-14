@@ -100,7 +100,7 @@
       mc = M.MouseConstraint.create(engine, { mouse: mouse, constraint: { stiffness: 0.35, damping: 0.1, render: { visible: false } } });
       Comp.add(world, mc);
       M.Events.on(mc, 'startdrag', function () { dragging = true; hideTip(); OF.cursor.set('Throw'); });
-      M.Events.on(mc, 'enddrag', function () { dragging = false; OF.cursor.set(null); });
+      M.Events.on(mc, 'enddrag', function () { dragging = false; OF.cursor.set(null); document.dispatchEvent(new CustomEvent('of:pit-throw')); });
       // A release outside the box still lets go
       w.addEventListener('mouseup', function () { mouse.button = -1; });
       items.forEach(function (it) {

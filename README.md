@@ -78,3 +78,7 @@ Hold `D` to see the page as a wireframe: a 12-column grid, rulers, every section
 ## Sounds
 
 Off by default. The footer "Sound off" button turns them on, and the choice is remembered (localStorage `of-sound`). `assets/js/sound.js` loads only then and synthesizes everything with Web Audio: hover ticks, clicks, a whoosh on page changes, switch clicks, a hum in Blueprint mode, taps when skill pills collide and a pop when the email is copied. Call `OF.sfx(name)` from any script; it does nothing while sound is off. Browsers only start audio after a click or key press, so on a new page sounds begin with the first interaction.
+
+## Bug, the talking sidekick
+
+`assets/js/bug.js` loads after the intro. It glides beside each section heading (marked `data-bug-seat`) and types a short line, and it reacts to project hovers, thrown skills, lights, blueprint, sound and copying the email. Clicking it gives a random fact. Case pages read their opener from `data-bug-hello` on `<main>`. All the lines live at the top of `bug.js`; each one is said at most once per visit. The footer "Bug" button turns it off, and the choice is remembered on that device. When sound is on, Bug says each line out loud: every line is recorded as `assets/audio/bug/<key>-<n>.mp3` in Microsoft's "Connor" voice, and a file only downloads when Bug says it. After editing a line, delete its mp3 and run `npm run record:bug` (needs `npm i -D msedge-tts`). With sound off, a "Hear me" button in the bubble turns it on.

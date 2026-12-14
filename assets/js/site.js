@@ -38,6 +38,7 @@
   var footer =
     '<footer class="site-footer"><span class="mono">&copy; 2026 Omar Farouk</span>' +
     '<span class="site-footer__end">' +
+      '<button class="lights-toggle mono" type="button" data-bug-toggle aria-pressed="true" title="Bug, the talking sidekick"><span class="lights-toggle__dot" aria-hidden="true"></span><span>Bug</span></button>' +
       '<button class="lights-toggle mono" type="button" data-sound aria-pressed="false"><span class="lights-toggle__dot" aria-hidden="true"></span><span data-sound-text>Sound off</span></button>' +
       '<button class="lights-toggle mono" type="button" data-blueprint aria-pressed="false" title="Or hold D"><span class="lights-toggle__dot" aria-hidden="true"></span><span>Blueprint</span></button>' +
       '<button class="lights-toggle mono" type="button" data-lights aria-pressed="false"><span class="lights-toggle__dot" aria-hidden="true"></span><span data-lights-text>Lights off</span></button>' +
@@ -391,6 +392,7 @@
     });
     try { if (on) sessionStorage.setItem('of-lights', '1'); else sessionStorage.removeItem('of-lights'); } catch (e) {}
     if (announce && OF.toast) OF.toast(on ? 'Lights off. Press L to turn them back on' : 'Lights on');
+    if (announce) d.dispatchEvent(new CustomEvent('of:lights', { detail: { on: on } }));
     lcx = lx; lcy = ly;
     lightsTick();
   };
@@ -441,6 +443,7 @@
         if (byClick) OF.sfx('switch', { on: true });
       }, function () { soundLoad = null; });
     } else if (OF.sound) OF.sound.disable();
+    if (byClick) d.dispatchEvent(new CustomEvent('of:sound', { detail: { on: on } }));
   };
   d.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-sound]');
@@ -459,6 +462,7 @@
     d.querySelectorAll('[data-blueprint]').forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     OF.sfx('switch', { on: on });
     OF.sfx(on ? 'hum-start' : 'hum-stop');
+    d.dispatchEvent(new CustomEvent('of:blueprint', { detail: { on: on } }));
     if (on && !bpTold) { bpTold = true; OF.toast('Blueprint mode. Hold D to look under the hood, double-tap to keep it'); }
     (bpLoad || (bpLoad = loadScript('/assets/js/blueprint.js'))).then(function () {
       if (OF.blueprint) OF.blueprint.set(bpOn);
@@ -488,6 +492,27 @@
     setBlueprint(!bpOn);
   });
 
+  /* ---------- Bug, the talking sidekick ----------
+     On by default; assets/js/bug.js loads once the intro is done.
+     The footer button turns it off (remembered on this device). */
+  var bugOn = true, bugLoad = null;
+  try { bugOn = localStorage.getItem('of-bug') !== 'off'; } catch (e) {}
+  var markBug = function () {
+    d.querySelectorAll('[data-bug-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', bugOn ? 'true' : 'false'); });
+  };
+  var loadBug = function () { return bugLoad || (bugLoad = loadScript('/assets/js/bug.js').catch(function () { bugLoad = null; })); };
+  markBug();
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-bug-toggle]');
+    if (!b) return;
+    bugOn = !bugOn;
+    markBug();
+    try { if (bugOn) localStorage.removeItem('of-bug'); else localStorage.setItem('of-bug', 'off'); } catch (err) {}
+    if (!bugOn) { if (OF.bug) OF.bug.hide(); return; }
+    if (OF.bug) OF.bug.show();
+    else { OF.bugWasOff = true; loadBug(); }
+  });
+
   /* ---------- Back to top ---------- */
   d.querySelectorAll('[data-back-top]').forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -514,6 +539,7 @@
       if (w.console) console.error(err);
     }
   });
+  OF.introDone.then(function () { if (bugOn) setTimeout(loadBug, 250); });
   function runIntro(resolve) {
     var root = d.querySelector('div.intro'); // not the <html> element, which carries the same class
     if (!h.classList.contains('intro') || !root) {

@@ -86,6 +86,12 @@
       tone(120 + v * 200 + Math.random() * 30, 0.1, 'sine', 0.15 + v * 0.5, 70);
       noise(0.025, 'lowpass', 1400, 1400, 0.12 + v * 0.25);
     },
+    // Bug's voice: one short pitched blip per couple of typed letters
+    chirp: function () {
+      if (!limit('chirp', 50)) return;
+      var f = 520 + Math.random() * 260;
+      tone(f, 0.05, 'square', 0.07, f * (0.9 + Math.random() * 0.25));
+    },
     pop: function () {
       tone(620, 0.08, 'sine', 0.45, 1150);
       tone(1240, 0.12, 'sine', 0.28, 1760, 0.07);

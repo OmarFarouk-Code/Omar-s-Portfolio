@@ -184,6 +184,31 @@ html.js.hero-ready .scroll-cue { opacity: 1; }
   transition: transform 0.8s var(--ease-out), color 0.4s;
 }
 .work-row__role { color: var(--text-muted); white-space: nowrap; }
+
+/* Screenshots inside the letters (desktop hover, built by home.js) */
+.work-row__title { position: relative; }
+.work-row__fill {
+  position: absolute; inset: 0;
+  color: transparent;
+  -webkit-background-clip: text; background-clip: text;
+  /* Zoomed in and slowly panning, so the coloured parts of each UI sweep through the letters */
+  background-size: 165% auto, 100% 100%;
+  background-position: var(--fx, 50%) 20%, 0 0;
+  background-repeat: no-repeat;
+  background-blend-mode: multiply;
+  filter: saturate(1.35) contrast(1.12);
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-out);
+  animation: work-fill-pan 6.5s ease-in-out infinite alternate paused;
+  pointer-events: none;
+}
+.work-row__title.is-filled .work-row__fill { animation-play-state: running; }
+.work-row__fill.is-front { opacity: 1; }
+@keyframes work-fill-pan {
+  from { background-position: var(--fx, 50%) 12%, 0 0; }
+  to { background-position: var(--fx, 50%) 88%, 0 0; }
+}
+.work-row__title.is-filled { color: rgba(238, 236, 230, 0.14); }
 .work-row__arrow {
   font-size: clamp(22px, 2.4vw, 34px);
   color: var(--accent);

@@ -210,7 +210,7 @@
   }
 
   if (!touchMode && card && rows.length) {
-    var tx = -999, ty = -999, px = -999, py = -999, vx = 0, vy = 0, rot = 0, rx = 0;
+    var tx = -999, ty = -999, px = -999, py = -999, vx = 0, vy = 0, rot = 0, rx = 0, ox = 48;
     var visible = false, loop = 0, snapNext = true;
     var cw = function () { return card.offsetWidth; };
     var chh = function () { return card.offsetHeight; };
@@ -225,12 +225,73 @@
         var tr = clamp(vx * 0.55, -14, 14), trx = clamp(-vy * 0.35, -10, 10);
         rot += (tr - rot) * 0.15; rx += (trx - rx) * 0.15;
       }
-      card.style.transform = 'translate3d(' + (px - cw() / 2).toFixed(1) + 'px,' + (py - chh() / 2).toFixed(1) + 'px,0) perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotate(' + rot.toFixed(2) + 'deg)';
-      var settled = Math.abs(tx - px) < 0.3 && Math.abs(ty - py) < 0.3 && Math.abs(vx) < 0.05 && Math.abs(rot) < 0.05;
+      // The card rides beside the cursor (flipping sides near the edge) so the
+      // hovered title, filled with screenshots, stays visible
+      var want = tx + 48 + cw() > w.innerWidth - 16 ? -(cw() + 48) : 48;
+      ox = RM || snapNext ? want : ox + (want - ox) * 0.15;
+      card.style.transform = 'translate3d(' + (px + ox).toFixed(1) + 'px,' + (py - chh() / 2).toFixed(1) + 'px,0) perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotate(' + rot.toFixed(2) + 'deg)';
+      var settled = Math.abs(want - ox) < 0.3 && Math.abs(tx - px) < 0.3 && Math.abs(ty - py) < 0.3 && Math.abs(vx) < 0.05 && Math.abs(rot) < 0.05;
       loop = (!settled || visible) ? requestAnimationFrame(frame) : 0;
     };
     var kickCard = function () { if (!loop) loop = requestAnimationFrame(frame); };
+
+    // Screenshots inside the letters: the hovered title fills with that project's
+    // screenshots (two layers crossfade), on top of the floating card behaviour
+    var fills = RM ? [] : rows.map(function (row) {
+      var title = row.querySelector('.work-row__title');
+      var shots = (row.getAttribute('data-shots') || '').split(',').filter(Boolean);
+      if (!title || !shots.length) return null;
+      var text = title.textContent;
+      var mk = function () {
+        var s = d.createElement('span');
+        s.className = 'work-row__fill';
+        s.setAttribute('aria-hidden', 'true');
+        s.textContent = text;
+        title.appendChild(s);
+        return s;
+      };
+      return { row: row, title: title, shots: shots, layers: [mk(), mk()], idx: 0, front: 0, timer: 0, on: false };
+    });
+    // A soft accent gradient multiplied under the screenshot: dark and coloured parts
+    // show as they are, white parts turn accent, so the filled letters read clearly
+    var shotBg = function (u) { return 'url("' + u + '"), linear-gradient(115deg, #9cc9ff 0%, #c7b8ff 55%, #ffd2a8 100%)'; };
+    var preloaded = false;
+    var preload = function () {
+      if (preloaded) return;
+      preloaded = true;
+      fills.forEach(function (f) { if (f) f.shots.forEach(function (u) { var im = new Image(); im.decoding = 'async'; im.src = u; }); });
+    };
+    var fillOn = function (f) {
+      if (f.on) return;
+      f.on = true;
+      d.dispatchEvent(new CustomEvent('of:fill'));
+      var a = f.layers[f.front];
+      a.style.backgroundImage = shotBg(f.shots[f.idx]);
+      a.classList.add('is-front');
+      f.title.classList.add('is-filled');
+      f.timer = setInterval(function () {
+        f.idx = (f.idx + 1) % f.shots.length;
+        var back = f.layers[1 - f.front];
+        back.style.backgroundImage = shotBg(f.shots[f.idx]);
+        back.classList.add('is-front');
+        f.layers[f.front].classList.remove('is-front');
+        f.front = 1 - f.front;
+      }, 1600);
+    };
+    var fillOff = function (f) {
+      if (!f.on) return;
+      f.on = false;
+      clearInterval(f.timer);
+      f.title.classList.remove('is-filled');
+      f.layers.forEach(function (l) { l.classList.remove('is-front'); });
+    };
+    if (fills.some(Boolean)) {
+      list.addEventListener('pointerenter', preload);
+      list.addEventListener('focusin', preload);
+    }
+
     var setActive = function (row) {
+      fills.forEach(function (f) { if (f) { if (f.row === row) fillOn(f); else fillOff(f); } });
       rows.forEach(function (r) { r.classList.toggle('is-active', r === row); });
       list.classList.toggle('is-hovering', !!row);
       if (row) {
@@ -247,7 +308,14 @@
         if (e.pointerType !== 'mouse') return;
         tx = e.clientX; ty = e.clientY; setActive(row);
       });
-      row.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; kickCard(); }, { passive: true });
+      row.addEventListener('pointermove', function (e) {
+        tx = e.clientX; ty = e.clientY; kickCard();
+        var f = fills[rows.indexOf(row)];
+        if (f && f.on) {
+          var r = f.title.getBoundingClientRect();
+          f.title.style.setProperty('--fx', (30 + clamp((e.clientX - r.left) / (r.width || 1), 0, 1) * 40).toFixed(1) + '%');
+        }
+      }, { passive: true });
       row.addEventListener('focus', function () {
         if (!row.matches(':focus-visible')) return;
         var r = row.getBoundingClientRect();
@@ -485,7 +553,7 @@
   if (emailBtn) {
     emailBtn.addEventListener('click', function () {
       var email = emailBtn.getAttribute('data-copy');
-      var done = function () { OF.toast && OF.toast('Email copied. Talk soon.'); if (OF.sfx) OF.sfx('pop'); };
+      var done = function () { OF.toast && OF.toast('Email copied. Talk soon.'); if (OF.sfx) OF.sfx('pop'); d.dispatchEvent(new CustomEvent('of:copy')); };
       var fallback = function () {
         var ta = d.createElement('textarea');
         ta.value = email; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';

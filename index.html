@@ -59,7 +59,7 @@
           <span class="hero__line" aria-hidden="true">Omar</span>
           <span class="hero__line" aria-hidden="true">Farouk</span>
         </h1>
-        <p class="hero__line-under" data-hero-sub>Software engineer. I own problems end to end.</p>
+        <p class="hero__line-under" data-hero-sub data-bug-seat="hero">Software engineer. I own problems end to end.</p>
         <a class="scroll-cue" href="#work" aria-label="Scroll to work">
           <span class="mono">Scroll</span>
           <span class="scroll-cue__track" aria-hidden="true"><span class="scroll-cue__line"></span></span>
@@ -70,10 +70,10 @@
     <!-- Work -->
     <section id="work" class="work" data-section="Work" aria-labelledby="work-title">
       <div class="wrap">
-        <div class="section-label"><span class="num mono">01</span><h2 id="work-title">Work</h2></div>
+        <div class="section-label" data-bug-seat="work"><span class="num mono">01</span><h2 id="work-title">Work</h2></div>
         <ul class="work-list" data-work-list>
           <li>
-            <a class="work-row" href="/work/loqma" data-project="loqma" data-cursor="View" aria-describedby="desc-loqma">
+            <a class="work-row" href="/work/loqma" data-project="loqma" data-shots="/assets/img/projects/loqma/ui-01-home-800.webp,/assets/img/projects/loqma/ui-02-restaurant-800.webp,/assets/img/projects/loqma/ui-04-checkout-800.webp,/assets/img/projects/loqma/ui-08-admin-dashboard-800.webp" data-cursor="View" aria-describedby="desc-loqma">
               <span class="work-row__idx mono">01</span>
               <span class="work-row__title">Loqma</span>
               <span class="work-row__role mono">Team leader</span>
@@ -82,7 +82,7 @@
             <span class="sr-only" id="desc-loqma">A food ordering and delivery platform built by four teams, which I led.</span>
           </li>
           <li>
-            <a class="work-row" href="/work/idb-task-manager" data-project="idb" data-cursor="View" aria-describedby="desc-idb">
+            <a class="work-row" href="/work/idb-task-manager" data-project="idb" data-shots="/assets/img/projects/idb-task-manager/ui-10-request-revisions-800.webp,/assets/img/projects/idb-task-manager/ui-07-project-details-800.webp,/assets/img/projects/idb-task-manager/ui-02-manager-dashboard-800.webp" data-cursor="View" aria-describedby="desc-idb">
               <span class="work-row__idx mono">02</span>
               <span class="work-row__title">IDB Task Manager</span>
               <span class="work-row__role mono">Solo</span>
@@ -91,7 +91,7 @@
             <span class="sr-only" id="desc-idb">A task management platform for employee appraisals, built solo during my IDB internship.</span>
           </li>
           <li>
-            <a class="work-row" href="/work/hotel-reservation-system" data-project="hotel" data-cursor="View" aria-describedby="desc-hotel">
+            <a class="work-row" href="/work/hotel-reservation-system" data-project="hotel" data-shots="/assets/img/projects/hotel-reservation-system/ui-01-login-800.webp,/assets/img/projects/hotel-reservation-system/ui-06-register-800.webp,/assets/img/projects/hotel-reservation-system/ui-03-book-a-room-800.webp,/assets/img/projects/hotel-reservation-system/ui-02-guest-dashboard-800.webp" data-cursor="View" aria-describedby="desc-hotel">
               <span class="work-row__idx mono">03</span>
               <span class="work-row__title">Hotel Reservation System</span>
               <span class="work-row__role mono">Team lead</span>
@@ -133,7 +133,7 @@
     <!-- About -->
     <section id="about" class="about" data-section="About" aria-labelledby="about-title">
       <div class="wrap">
-        <div class="section-label"><span class="num mono">02</span><h2 id="about-title">About</h2></div>
+        <div class="section-label" data-bug-seat="about"><span class="num mono">02</span><h2 id="about-title">About</h2></div>
         <div class="about__grid">
           <p class="about__statement" data-about-text>I'm a Computer &amp; AI Engineering student at Ain Shams University and the University of East London. I like owning a problem end to end and shipping something that actually works. At my IDB internship I built a full task management platform solo, from requirements to deployment.</p>
           <figure class="about__portrait" data-portrait>
@@ -153,7 +153,7 @@
     <!-- Skills -->
     <section id="skills" class="skills" data-section="Skills" aria-labelledby="skills-title" data-skills>
       <div class="wrap">
-        <div class="section-label"><span class="num mono">03</span><h2 id="skills-title">Skills</h2></div>
+        <div class="section-label" data-bug-seat="skills"><span class="num mono">03</span><h2 id="skills-title">Skills</h2></div>
         <div class="skills__head">
           <p class="skills__lead">The stack, loosely held.</p>
           <p class="skills__hint mono" data-skills-hint aria-hidden="true">Drag, throw, poke.</p>
@@ -214,7 +214,7 @@
     <!-- Experience -->
     <section id="experience" class="experience" data-section="Experience" aria-labelledby="exp-title">
       <div class="wrap">
-        <div class="section-label"><span class="num mono">04</span><h2 id="exp-title">Experience</h2></div>
+        <div class="section-label" data-bug-seat="experience"><span class="num mono">04</span><h2 id="exp-title">Experience</h2></div>
         <ol class="timeline" data-timeline>
           <li class="timeline__rail" aria-hidden="true"><span class="timeline__progress" data-timeline-progress></span></li>
           <li class="entry">
@@ -261,7 +261,7 @@
   <!-- Contact: revealed underneath as the page slides away -->
   <section id="contact" class="contact" data-section="Contact" aria-labelledby="contact-title" data-contact>
     <div class="wrap contact__wrap" data-contact-inner>
-      <div class="section-label"><span class="num mono">05</span><h2 id="contact-title">Contact</h2></div>
+      <div class="section-label" data-bug-seat="contact"><span class="num mono">05</span><h2 id="contact-title">Contact</h2></div>
       <p class="contact__status"><span class="contact__pulse" aria-hidden="true"></span>Open to internships and part-time roles</p>
       <p class="contact__big" aria-hidden="true">Let's talk.</p>
       <p class="sr-only">Let's talk.</p>

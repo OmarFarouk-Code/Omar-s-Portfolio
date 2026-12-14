@@ -567,3 +567,129 @@ html.blueprint .bp-canvas { opacity: 1; visibility: visible; transition: opacity
   transition: opacity 0.6s var(--ease-out), visibility 0s linear 0.6s;
 }
 html.lights-off .lights { opacity: 1; visibility: visible; transition: opacity 0.6s var(--ease-out); }
+
+/* ---------- Bug, the talking sidekick (assets/js/bug.js) ---------- */
+.bug {
+  --bug: 56px;
+  position: fixed; left: 0; top: 0;
+  z-index: 70; /* over the lights overlay and blueprint canvas, under toast and cursor */
+  width: var(--bug); height: var(--bug);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+  will-change: transform;
+}
+.bug.is-in { opacity: 1; }
+.bug.is-gone { opacity: 0; }
+.bug.is-gone .bug__btn { pointer-events: none; }
+.bug__float { width: 100%; height: 100%; animation: bug-bob 3.4s ease-in-out infinite; }
+.bug__btn {
+  display: block; width: 100%; height: 100%; padding: 0;
+  border: 0; border-radius: 50%; background: none;
+  pointer-events: auto; cursor: pointer;
+  filter: drop-shadow(0 0 14px rgba(156, 201, 255, 0.45)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+  transition: transform 0.4s var(--ease-out);
+}
+.bug__btn:hover { transform: scale(1.08) rotate(-4deg); }
+.bug__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.bug.is-poke .bug__btn { animation: bug-poke 0.5s var(--ease-out); }
+.bug__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bug__face { transition: transform 0.25s ease-out; }
+.bug__eye { fill: #0b0b12; transform-box: fill-box; transform-origin: 50% 60%; transition: transform 0.18s ease-out, opacity 0.15s; }
+.bug.is-blink .bug__eye { transform: scaleY(0.12); }
+.bug__alt, .bug__mouth { opacity: 0; transition: opacity 0.15s; }
+.bug__alt, .bug__mouth:not(.bug__mouth--o) { fill: none; stroke: #0b0b12; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.bug__alt--star { fill: #0b0b12; stroke-width: 1; }
+.bug__alt--blush { fill: #ff9fb4; stroke: none; }
+.bug__mouth--o { fill: #0b0b12; }
+.bug.is-talking .bug__mouth { animation: bug-talk 0.22s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+
+/* Expressions */
+.bug[data-look="happy"] .bug__mouth--smile,
+.bug[data-look="wink"] .bug__mouth--smile,
+.bug[data-look="starry"] .bug__mouth--smile,
+.bug[data-look="shy"] .bug__mouth--smile,
+.bug[data-look="smug"] .bug__mouth--smirk,
+.bug[data-look="skeptic"] .bug__mouth--flat,
+.bug[data-look="surprised"] .bug__mouth--o,
+.bug[data-look="dizzy"] .bug__mouth--wave { opacity: 1; }
+.bug[data-look="happy"] .bug__eye,
+.bug[data-look="starry"] .bug__eye,
+.bug[data-look="dizzy"] .bug__eye,
+.bug[data-look="wink"] .bug__eye--r { opacity: 0; }
+.bug[data-look="happy"] .bug__alt--happy,
+.bug[data-look="wink"] .bug__alt--wink,
+.bug[data-look="skeptic"] .bug__alt--brow,
+.bug[data-look="starry"] .bug__alt--star,
+.bug[data-look="dizzy"] .bug__alt--dizzy,
+.bug[data-look="shy"] .bug__alt--blush { opacity: 1; }
+.bug[data-look="smug"] .bug__eye { transform: scaleY(0.5); transform-origin: 50% 100%; }
+.bug[data-look="skeptic"] .bug__eye--l { transform: scaleY(0.45); transform-origin: 50% 100%; }
+.bug[data-look="surprised"] .bug__eye { transform: scale(1.18); }
+.bug[data-look="shy"] .bug__eye { transform: translateY(3px) scaleY(0.85); }
+.bug[data-look="dizzy"] .bug__float { animation: bug-bob 3.4s ease-in-out infinite, bug-wobble 0.9s ease-in-out 2; }
+.bug[data-look="starry"] .bug__alt--star { animation: bug-twinkle 1.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+
+/* Speech bubble */
+.bug__bubble {
+  position: absolute;
+  left: calc(100% + 14px); top: 50%;
+  width: max-content; max-width: min(300px, calc(100vw - 110px));
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(22, 22, 27, 0.86);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color: var(--text);
+  font-size: 14px; line-height: 1.45; letter-spacing: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-6px, -50%) scale(0.92);
+  transform-origin: 0 50%;
+  transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out);
+}
+.bug__bubble::before {
+  content: ""; position: absolute;
+  left: -6px; top: 50%; width: 11px; height: 11px;
+  background: inherit; border: inherit; border-width: 0 0 1px 1px;
+  transform: translateY(-50%) rotate(45deg);
+}
+.bug__bubble.is-shown { opacity: 1; transform: translate(0, -50%) scale(1); }
+.bug[data-side="left"] .bug__bubble { left: auto; right: calc(100% + 14px); transform-origin: 100% 50%; transform: translate(6px, -50%) scale(0.92); }
+.bug[data-side="left"] .bug__bubble.is-shown { transform: translate(0, -50%) scale(1); }
+.bug[data-side="left"] .bug__bubble::before { left: auto; right: -6px; border-width: 1px 1px 0 0; }
+.bug[data-side="up"] .bug__bubble { left: 0; top: auto; bottom: calc(100% + 14px); transform-origin: 20px 100%; transform: translateY(6px) scale(0.92); }
+.bug[data-side="up"] .bug__bubble.is-shown { transform: none; }
+.bug[data-side="up"] .bug__bubble::before { left: 22px; top: auto; bottom: -6px; transform: rotate(45deg); border-width: 0 1px 1px 0; }
+.bug__hear {
+  display: none;
+  margin-top: 8px; padding: 5px 10px 5px 9px;
+  border: 1px solid rgba(156, 201, 255, 0.35); border-radius: 999px;
+  background: rgba(156, 201, 255, 0.12);
+  color: var(--accent); font-size: 11px; letter-spacing: 0.04em;
+  pointer-events: auto; cursor: pointer;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+.bug__hear:hover { background: rgba(156, 201, 255, 0.22); border-color: var(--accent); }
+.bug__hear span { font-size: 9px; margin-right: 3px; }
+.bug__bubble.has-hear .bug__hear { display: block; }
+.bug__bubble:not(.is-shown) .bug__hear { pointer-events: none; }
+.bug__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@keyframes bug-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes bug-poke { 0% { transform: scale(1); } 30% { transform: scale(1.22, 0.8); } 60% { transform: scale(0.92, 1.1); } 100% { transform: scale(1); } }
+@keyframes bug-talk { from { transform: scaleY(1); } to { transform: scaleY(1.6); } }
+@keyframes bug-wobble { 0%, 100% { rotate: 0deg; } 25% { rotate: -12deg; } 75% { rotate: 12deg; } }
+@keyframes bug-twinkle { from { transform: scale(0.85); } to { transform: scale(1.1); } }
+
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+  .bug { --bug: 44px; }
+  .bug__bubble { font-size: 13px; max-width: calc(100vw - 40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bug__float, .bug.is-talking .bug__mouth, .bug[data-look] .bug__alt--star { animation: none; }
+  .bug.is-poke .bug__btn { animation: none; }
+}
+html.intro .bug { visibility: hidden; }
+@media print { .bug { display: none; } }
