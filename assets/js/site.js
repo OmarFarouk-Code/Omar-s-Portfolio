@@ -415,7 +415,7 @@
   });
   try { if (sessionStorage.getItem('of-lights')) setLights(true, false); } catch (e) {}
 
-  var loadScript = function (src) {
+  var loadScript = OF.loadScript = function (src) {
     return new Promise(function (resolve, reject) {
       var s = d.createElement('script');
       s.src = src; s.async = true; s.onload = resolve; s.onerror = reject;

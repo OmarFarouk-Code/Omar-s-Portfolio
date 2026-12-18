@@ -265,11 +265,22 @@
       <p class="contact__status"><span class="contact__pulse" aria-hidden="true"></span>Open to internships and part-time roles</p>
       <p class="contact__big" aria-hidden="true">Let's talk.</p>
       <p class="sr-only">Let's talk.</p>
+      <div class="contact__act">
       <div class="contact__email-wrap" data-magnet>
         <button class="contact__email" type="button" data-copy="omarrfaroukk1212@gmail.com" data-cursor="Copy" aria-describedby="copy-hint">
           <span data-magnet-inner>omarrfaroukk1212@gmail.com</span>
         </button>
         <span class="sr-only" id="copy-hint">Copies the email address</span>
+      </div>
+      <!-- Incoming call: filled in by assets/js/call.js; stays hidden without scripts -->
+      <div class="call" data-call hidden>
+        <span class="call__tag mono" aria-hidden="true"><i class="call__dot"></i><span data-call-tag>Incoming call</span><span class="call__tag-sub" data-call-sub>Click to answer</span></span>
+        <button class="call__ring" type="button" aria-haspopup="dialog" aria-label="Incoming call from Omar Farouk. Answer or decline" data-cursor="Answer">
+          <span class="call__pic"><img src="/assets/img/me/portrait-idb-480.webp" width="480" height="600" alt="" loading="lazy" decoding="async"></span>
+          <span class="call__badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg></span>
+        </button>
+        <div class="call__card" role="dialog" aria-labelledby="call-name" hidden></div>
+      </div>
       </div>
       <ul class="contact-rows" data-contact-rows>
         <li><a class="contact-row" href="https://www.linkedin.com/in/engomarfarouk" target="_blank" rel="noopener" data-cursor="Open">
@@ -287,6 +298,7 @@
     </div>
   </section>
 
+  <script src="/assets/js/config.js" defer></script>
   <script src="/assets/vendor/gsap.min.js" defer></script>
   <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="/assets/vendor/lenis.min.js" defer></script>

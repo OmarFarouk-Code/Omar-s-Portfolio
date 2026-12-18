@@ -181,6 +181,18 @@
       "Welcome to the hotel. Check-in is whenever. Check-out is the back button.",
       "Team of five. He led. I lurked."
     ]],
+    callOpen: ['surprised', [
+      "He's calling you. Personally. Pick up.",
+      "Incoming call! I'd answer, but no hands."
+    ]],
+    callDodge: ['dizzy', [
+      "The decline button doesn't want to be pressed. Neither do I.",
+      "It's shy. Like me."
+    ]],
+    callAnswer: ['happy', [
+      "You picked up! He's going to be thrilled.",
+      "Connecting\u2026 I'll wait here. As usual."
+    ]],
     laptop: ['starry', [
       "Drag the laptop. It spins. He's very proud of this. Unreasonably.",
       "That laptop's 3D. Give it a spin. Gently, it's the only one he made.",
@@ -449,6 +461,9 @@
   on('of:blueprint', function (e) { say(e.detail && e.detail.on ? 'bpOn' : 'bpOff', 3, { recycle: true }); });
   on('of:sound', function (e) { say(e.detail && e.detail.on ? 'soundOn' : 'soundOff', 3, { recycle: true }); });
   on('of:copy', function () { say('copied', 3, { recycle: true }); });
+  on('of:call-open', function () { say('callOpen', 3, { recycle: true }); });
+  on('of:call-dodge', function () { say('callDodge', 3, { recycle: true }); });
+  on('of:call-answer', function () { say('callAnswer', 4, { recycle: true }); });
   var lastThrow = 0;
   on('of:pit-throw', function () { var n = Date.now(); if (n - lastThrow < 8000) return; lastThrow = n; say('thrown', 3); });
   var filled = false;

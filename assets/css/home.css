@@ -580,3 +580,158 @@ html.has-cursor .contact__email.is-filled::before { width: var(--fd, 900px); hei
   .contact { position: relative; }
   .home-main { border-radius: 0; box-shadow: none; }
 }
+
+/* ---------- Incoming call (assets/js/call.js) ---------- */
+.contact__act {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 18px clamp(20px, 3vw, 40px);
+  margin-top: clamp(20px, 4vh, 44px);
+}
+.contact__act .contact__email-wrap { margin-top: 0; }
+.call {
+  --call-green: #2fbf71;
+  --call-red: #ff6a3d;
+  position: relative;
+  display: flex; align-items: center; gap: 14px;
+}
+.call[hidden] { display: none; }
+.call__ring {
+  position: relative; flex: none;
+  width: 72px; height: 72px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: #1c1c21;
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-out);
+}
+/* Head-and-shoulders crop of the IDB portrait (face sits ~25% across, ~21% down) */
+.call__pic { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #e9e7e2; }
+.call__pic img { position: absolute; width: 282%; max-width: none; height: auto; left: -19%; top: -27%; display: block; }
+.call__ring::before, .call__ring::after {
+  content: ""; position: absolute; inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--call-green);
+  opacity: 0; pointer-events: none;
+}
+.call.is-ringing .call__ring::before { animation: call-wave 1.8s var(--ease-out) infinite; }
+.call.is-ringing .call__ring::after { animation: call-wave 1.8s var(--ease-out) 0.6s infinite; }
+.call.is-ringing .call__ring { animation: call-shake 1.8s ease-in-out infinite; }
+.call__ring:hover { transform: scale(1.06); }
+.call__ring:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.call__badge {
+  position: absolute; right: -2px; bottom: -2px;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--call-green); color: #fff;
+  border: 3px solid var(--bg);
+}
+.call__badge svg { width: 13px; height: 13px; }
+.call__tag {
+  order: 2;
+  display: inline-flex; flex-direction: column; gap: 3px;
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--call-green);
+}
+.call__tag > span:first-of-type { display: inline-flex; align-items: center; gap: 7px; }
+.call__tag { flex-direction: row; flex-wrap: wrap; column-gap: 7px; align-items: center; max-width: 170px; }
+.call__tag-sub { flex-basis: 100%; color: var(--text-muted); text-transform: none; letter-spacing: 0; font-size: 13px; padding-left: 15px; }
+.call__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--call-green);
+  flex: none;
+}
+.call.is-ringing .call__dot, .call__live .call__dot { animation: call-blink 1s steps(2, jump-none) infinite; }
+.call.is-declined .call__tag { color: var(--text-muted); }
+.call.is-declined .call__dot, .call.is-declined .call__badge { background: #6b6b70; }
+
+/* The call card */
+.call__card {
+  position: absolute; left: -12px; bottom: calc(100% + 16px);
+  z-index: 5;
+  width: min(380px, calc(100vw - 2 * var(--gutter)));
+  padding: 20px 20px 22px;
+  border-radius: 22px;
+  background: rgba(22, 22, 27, 0.92);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transform-origin: 30px 100%;
+  transition: opacity 0.3s var(--ease-out), transform 0.45s var(--ease-out);
+}
+.call__card.is-open { opacity: 1; transform: none; }
+.call__x {
+  position: absolute; right: 12px; top: 10px;
+  width: 30px; height: 30px; border: 0; border-radius: 50%;
+  background: none; color: var(--text-muted);
+  font-size: 22px; line-height: 1; cursor: pointer;
+}
+.call__x:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.call__live {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(47, 191, 113, 0.45);
+  background: rgba(47, 191, 113, 0.1);
+  color: var(--call-green);
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.call__who { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.call__face {
+  width: 56px; height: 56px; flex: none;
+  border-radius: 50%; overflow: hidden;
+  border: 2px solid var(--call-red);
+  background: #1c1c21;
+}
+.call__face { position: relative; inset: auto; }
+.call__name { display: block; font-size: 24px; letter-spacing: -0.02em; line-height: 1.1; }
+.call__role { display: block; margin-top: 4px; color: var(--call-red); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.call__status { margin-top: 14px; min-height: 1.5em; color: var(--text); font-size: 14px; text-align: center; }
+.call__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.call__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 46px; padding: 0 18px;
+  border: 0; border-radius: 999px;
+  color: #fff; font-size: 15px; font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-out), filter 0.25s, background-color 0.3s, left 0.32s var(--ease-out), top 0.32s var(--ease-out), opacity 0.3s;
+}
+.call__btn svg { width: 16px; height: 16px; }
+.call__btn--answer { background: var(--call-green); }
+.call__btn--answer:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.call__btn--answer svg { animation: call-shake 1.2s ease-in-out infinite; }
+.call__btn--decline { background: var(--call-red); }
+.call__btn--decline svg { transform: rotate(135deg); }
+.call__btn--decline.is-loose { position: absolute; width: 128px; height: 40px; padding: 0 14px; font-size: 14px; z-index: 1; }
+.call__btn--decline.is-tired, .call__btn--decline:disabled { background: #3a3a40; color: #9a9890; cursor: not-allowed; }
+.call__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.call.is-connected .call__btn--decline { opacity: 0.35; }
+.call.is-connected .call__live { color: var(--accent); border-color: rgba(156, 201, 255, 0.4); background: rgba(156, 201, 255, 0.1); }
+
+@keyframes call-wave { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.75); opacity: 0; } }
+@keyframes call-shake {
+  0%, 40%, 100% { rotate: 0deg; }
+  5%, 15%, 25% { rotate: -9deg; }
+  10%, 20%, 30% { rotate: 9deg; }
+}
+@keyframes call-blink { 50% { opacity: 0.25; } }
+
+/* Phones: the card is a bottom sheet */
+@media (max-width: 760px) {
+  html.call-open .bug { opacity: 0; pointer-events: none; }
+  html.call-open .bug .bug__btn { pointer-events: none; }
+  .call__card {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto;
+    width: auto;
+    padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    border-radius: 22px 22px 0 0;
+    transform: translateY(100%);
+    z-index: 75;
+  }
+  .call__card.is-open { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .call.is-ringing .call__ring, .call.is-ringing .call__ring::before, .call.is-ringing .call__ring::after,
+  .call__btn--answer svg, .call.is-ringing .call__dot, .call__live .call__dot { animation: none; }
+  .call__card, .call__btn { transition: none; }
+}

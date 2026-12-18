@@ -92,6 +92,15 @@
       var f = 520 + Math.random() * 260;
       tone(f, 0.05, 'square', 0.07, f * (0.9 + Math.random() * 0.25));
     },
+    ring: function () {
+      clearInterval(ringTimer);
+      ringOnce();
+      ringTimer = setInterval(ringOnce, 2200);
+    },
+    hangup: function () {
+      tone(480, 0.16, 'sine', 0.3, 360);
+      tone(360, 0.22, 'sine', 0.26, 240, 0.18);
+    },
     pop: function () {
       tone(620, 0.08, 'sine', 0.45, 1150);
       tone(1240, 0.12, 'sine', 0.28, 1760, 0.07);
@@ -112,6 +121,14 @@
     },
     'hum-stop': function () { stopHum(); }
   };
+  // Phone ring for the "incoming call": two short warbles, repeated until ring-stop
+  var ringTimer = 0;
+  var ringOnce = function () {
+    if (!ready()) return;
+    [0, 0.42].forEach(function (dl) {
+      for (var k = 0; k < 6; k++) tone(k % 2 ? 660 : 880, 0.05, 'sine', 0.16, null, dl + k * 0.05);
+    });
+  };
   var stopHum = function () {
     if (!hum || !ctx) { hum = null; return; }
     var t = ctx.currentTime, hh = hum;
@@ -124,6 +141,7 @@
 
   OF.sfx = function (name, opts) {
     if (name === 'hum-stop') { if (ctx) stopHum(); return; }
+    if (name === 'ring-stop') { clearInterval(ringTimer); ringTimer = 0; return; }
     if (!ready() || !sounds[name]) return;
     try { sounds[name](opts); } catch (e) {}
   };

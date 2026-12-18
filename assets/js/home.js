@@ -463,6 +463,18 @@
   }
   h.classList.add('contact-ready');
 
+  // Incoming call (assets/js/call.js) loads once Contact comes near
+  var callEl = d.querySelector('[data-call]');
+  if (callEl && ((w.SITE_CONFIG || {}).whatsapp || {}).n) {
+    var loadCall = function () { if (OF.loadScript) OF.loadScript('/assets/js/call.js'); };
+    if ('IntersectionObserver' in w) {
+      var cio = new IntersectionObserver(function (es) {
+        if (es.some(function (en) { return en.isIntersecting; })) { cio.disconnect(); loadCall(); }
+      }, { rootMargin: '600px 0px' });
+      cio.observe(contact || callEl);
+    } else loadCall();
+  }
+
   // Magnetic email, click copies
   var magnet = d.querySelector('[data-magnet]');
   var emailBtn = d.querySelector('[data-copy]');
